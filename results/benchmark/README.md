@@ -1,4 +1,4 @@
-# Omni-Life Frozen r3.5 Evaluation Results
+# Omni-Life Benchmark Evaluation Results
 
 This archive contains the complete, sanitized model outputs and verification checksums needed to reproduce every quantitative table and figure in the Omni-Life technical report without human annotator data or private credentials.
 
@@ -18,5 +18,5 @@ This archive contains the complete, sanitized model outputs and verification che
 ## One-command verification
 
 ```sh
-python3 -m evaluation.reproduce_r35 --check
+python3 -m evaluation.reproduce_benchmark --check
 ```

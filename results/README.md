@@ -1,6 +1,6 @@
 # Model results (r3.3 archive)
 
-[Latest r3.5 results](r3.5/README.md) · [r3.4 archive](r3.4/README.md)
+[Omni-Life Benchmark results](benchmark/README.md) · [Earlier archive](r3.4/README.md)
 
 [Main summary](summary.csv) · [Input ablations](ablations.csv) · [Paper analysis values](paper.json)
 

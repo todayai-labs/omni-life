@@ -1,6 +1,6 @@
 # Omni-Life r3.4 results
 
-> **[Latest frozen r3.5 results & raw outputs](../r3.5/README.md)** — See `results/r3.5/` for the 11-model comparison, 14,000-session voice-reminder sweep, ablations, and multi-judge sensitivity archive.
+> **[Omni-Life Benchmark results & raw outputs](../benchmark/README.md)** — See `results/benchmark/` for the 11-model comparison, 14,000-session voice-reminder sweep, ablations, and multi-judge sensitivity archive.
 
 The latest dataset is [20261127-r3.4.1](https://huggingface.co/datasets/mengze-hong/omni-life/tree/5deda5205700b978f2c00fcc0475988379cb8cdc). It extends the baby_formula Content clip to 14 seconds, updates its Streaming onset to 13 seconds, and adds direct links for two existing Timing videos. The table below reports scores from r3.4 while the targeted Content evaluation for r3.4.1 is pending.
 

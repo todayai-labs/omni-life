@@ -1,4 +1,4 @@
-"""Verify and reproduce all Omni-Life r3.5 paper tables from sanitized raw model outputs."""
+"""Verify and reproduce all Omni-Life Benchmark paper tables from sanitized raw model outputs."""
 import argparse
 import csv
 import gzip
@@ -75,12 +75,12 @@ def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def verify_manifest(r35_dir: Path) -> int:
-    manifest = r35_dir / "manifest.sha256"
+def verify_manifest(results_dir: Path) -> int:
+    manifest = results_dir / "manifest.sha256"
     lines = [l.strip() for l in manifest.read_text(encoding="utf-8").splitlines() if l.strip()]
     for line in lines:
         digest, rel = line.split("  ", 1)
-        fp = r35_dir / rel
+        fp = results_dir / rel
         if not fp.is_file():
             raise AssertionError(f"Missing manifest file: {rel}")
         actual = sha256_file(fp)
@@ -89,9 +89,9 @@ def verify_manifest(r35_dir: Path) -> int:
     return len(lines)
 
 
-def verify_hygiene(r35_dir: Path) -> int:
+def verify_hygiene(results_dir: Path) -> int:
     scanned = 0
-    for fp in sorted(r35_dir.rglob("*")):
+    for fp in sorted(results_dir.rglob("*")):
         if not fp.is_file() or fp.name == "manifest.sha256":
             continue
         raw = gzip.decompress(fp.read_bytes()) if fp.suffix == ".gz" else fp.read_bytes()
@@ -100,16 +100,16 @@ def verify_hygiene(r35_dir: Path) -> int:
         for pat_name, pat in FORBIDDEN_PATTERNS:
             m = pat.search(text)
             if m:
-                raise AssertionError(f"Privacy/hygiene violation [{pat_name}] in {fp.relative_to(r35_dir)}: {m.group(0)!r}")
+                raise AssertionError(f"Privacy/hygiene violation [{pat_name}] in {fp.relative_to(results_dir)}: {m.group(0)!r}")
     return scanned
 
 
-def verify_table4_and_table6(r35_dir: Path):
+def verify_table4_and_table6(results_dir: Path):
     sc_totals = {"D01": 0, "D02": 0, "D03": 0, "D04": 0, "D05": 0}
     sc_model_means = Counter()
 
     for model, exp_tuple in EXPECTED_TABLE4.items():
-        st_path = r35_dir / "streaming" / f"{model}.jsonl.gz"
+        st_path = results_dir / "streaming" / f"{model}.jsonl.gz"
         st_recs = [json.loads(l) for l in gzip.decompress(st_path.read_bytes()).decode("utf-8").splitlines() if l.strip()]
         assert len(st_recs) == 400, f"{model}: streaming count {len(st_recs)} != 400"
         int_recs = [r for r in st_recs if r["group"] == "intervention"]
@@ -125,7 +125,7 @@ def verify_table4_and_table6(r35_dir: Path):
             sc_totals[code] = len(sub)
             sc_model_means[code] += 100 * sum(1 for r in sub if r["full_correct"]) / len(sub)
 
-        qa_path = r35_dir / "qa" / f"{model}.jsonl.gz"
+        qa_path = results_dir / "qa" / f"{model}.jsonl.gz"
         qa_recs = [json.loads(l) for l in gzip.decompress(qa_path.read_bytes()).decode("utf-8").splitlines() if l.strip()]
         assert len(qa_recs) == 1600, f"{model}: QA count {len(qa_recs)} != 1600"
 
@@ -149,8 +149,8 @@ def verify_table4_and_table6(r35_dir: Path):
     assert means == {"D01": 7.59, "D02": 5.14, "D03": 6.94, "D04": 7.54, "D05": 4.94}, f"Table 6 mean mismatch: {means}"
 
 
-def verify_blind_qa_and_latency(r35_dir: Path):
-    blind_recs = [json.loads(l) for l in gzip.decompress((r35_dir / "ablations/blind-qa-qwen38-flash.jsonl.gz").read_bytes()).decode("utf-8").splitlines() if l.strip()]
+def verify_blind_qa_and_latency(results_dir: Path):
+    blind_recs = [json.loads(l) for l in gzip.decompress((results_dir / "ablations/blind-qa-qwen38-flash.jsonl.gz").read_bytes()).decode("utf-8").splitlines() if l.strip()]
     assert len(blind_recs) == 1600
     for lang, exp_j in [("zh", 18.25), ("en", 20.75)]:
         c_map = {r["case_id"]: r["correct"] for r in blind_recs if r["lang"] == lang and r["track"] == "content"}
@@ -158,7 +158,7 @@ def verify_blind_qa_and_latency(r35_dir: Path):
         j_pct = round(100 * sum(c_map[c] and t_map[c] for c in c_map) / 400, 2)
         assert j_pct == exp_j, f"Table 11 mismatch ({lang}): {j_pct} != {exp_j}"
 
-    lat = json.loads(gzip.decompress((r35_dir / "ablations/voice-text-latency-1119.json.gz").read_bytes()))
+    lat = json.loads(gzip.decompress((results_dir / "ablations/voice-text-latency-1119.json.gz").read_bytes()))
     rows = lat["rows"]
     assert len(rows) == 1119
     both = sum(bool(r["text_eligible_facts"]) and bool(r["audio_eligible_facts"]) for r in rows)
@@ -170,10 +170,10 @@ def verify_blind_qa_and_latency(r35_dir: Path):
     )
 
 
-def verify_table14_voice_sweep(r35_dir: Path):
+def verify_table14_voice_sweep(results_dir: Path):
     total_sessions = 0
     for m_slug in ("seed-realtime", "gemini-3.8-live", "qwen3.8-omni-flash-realtime", "minicpm-o-4.5-local", "realtime-venus-omni"):
-        recs = [json.loads(l) for l in gzip.decompress((r35_dir / "voice-reminder-sweep" / f"{m_slug}.jsonl.gz").read_bytes()).decode("utf-8").splitlines() if l.strip()]
+        recs = [json.loads(l) for l in gzip.decompress((results_dir / "voice-reminder-sweep" / f"{m_slug}.jsonl.gz").read_bytes()).decode("utf-8").splitlines() if l.strip()]
         assert len(recs) == 2800, f"{m_slug}: expected 2800, got {len(recs)}"
         total_sessions += len(recs)
         for arm in ("B0", "Q-structured", "R5", "R3", "R2", "R1", "R0.5"):
@@ -190,16 +190,16 @@ def verify_table14_voice_sweep(r35_dir: Path):
     assert total_sessions == 14000
 
 
-def verify_judge_sensitivity(r35_dir: Path):
-    fm = json.loads((r35_dir / "judge-sensitivity/full-model-summary.json").read_text(encoding="utf-8"))
+def verify_judge_sensitivity(results_dir: Path):
+    fm = json.loads((results_dir / "judge-sensitivity/full-model-summary.json").read_text(encoding="utf-8"))
     assert fm["score_slots"] == 6400 and fm["model_scene_rows"] == 1600
-    s = json.loads((r35_dir / "judge-sensitivity/summary.json").read_text(encoding="utf-8"))
+    s = json.loads((results_dir / "judge-sensitivity/summary.json").read_text(encoding="utf-8"))
     assert s["current_comparable_subset"]["main"]["pairwise_agreement"]["deepseek-v4-flash/kimi-k3"]["agree"] == 272
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--results-dir", type=Path, default=Path(__file__).resolve().parent.parent / "results/r3.5")
+    parser.add_argument("--results-dir", type=Path, default=Path(__file__).resolve().parent.parent / "results/benchmark")
     parser.add_argument("--check", action="store_true", help="Run all integrity, reproduction, and hygiene checks.")
     args = parser.parse_args()
 
