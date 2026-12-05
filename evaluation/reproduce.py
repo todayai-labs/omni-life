@@ -73,7 +73,8 @@ def recompute(dataset, results):
     if len(main) != 11 or len(ablations) != 18:
         raise ValueError('Expected 11 model results and 18 ablation conditions')
     generated = analyze(cases, indexed(results/'scene-groups.csv', 'case_id'), main_records, ablation_records,
-                        table(results/'judge-panel.csv'), table(results/'human-baseline.csv'))
+                        table(results/'judge-panel.csv'),
+                        table(results/'human-baseline.csv') if (results/'human-baseline.csv').is_file() else [])
     generated['streaming_protocol_sha256'] = sha256(protocol_file).hexdigest()
     return main, ablations, generated
 

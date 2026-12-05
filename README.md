@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<p align="center"><a href="https://todayai-labs.github.io/omni-life/">Project page</a> &nbsp;·&nbsp; <a href="https://arxiv.org/html/2611.02835v1">Read the paper</a> &nbsp;·&nbsp; <a href="https://huggingface.co/datasets/mengze-hong/omni-life">Hugging Face dataset</a> &nbsp;·&nbsp; <a href="results/r3.4/README.md">Results</a></p>
+<p align="center"><a href="https://todayai-labs.github.io/omni-life/">Project page</a> &nbsp;·&nbsp; <a href="https://todayai-labs.github.io/omni-life/paper/omni-life.pdf">Technical Report (PDF)</a> &nbsp;·&nbsp; <a href="https://arxiv.org/html/2611.02835v1">arXiv</a> &nbsp;·&nbsp; <a href="https://huggingface.co/datasets/mengze-hong/omni-life">Hugging Face dataset</a> &nbsp;·&nbsp; <a href="results/r3.5/README.md">r3.5 Results</a></p>
 
 <p align="center">
   <a href="https://todayai-labs.github.io/omni-life/media/overview.mp4">
@@ -20,15 +20,30 @@ Omni-Life tests whether real-time omnimodal assistants can **provide useful help
 
 <a href="assets/readme/benchmark-pipeline.png"><img src="assets/readme/benchmark-pipeline.png" width="100%" alt="Omni-Life construction pipeline from the paper: support needs guide scenario design; synthetic and real-world videos receive temporal annotations and paired content/timing QA." /></a>
 
-## Dataset and evaluation
+## Dataset and evaluation (frozen r3.5)
 
-[Latest dataset release: 20261127-r3.4.1](https://huggingface.co/datasets/mengze-hong/omni-life/tree/5deda5205700b978f2c00fcc0475988379cb8cdc) · [Evaluated results](results/r3.4/README.md)
+[Hugging Face dataset release](https://huggingface.co/datasets/mengze-hong/omni-life) · [r3.5 raw output archive & summary](results/r3.5/README.md) · [Technical Report PDF](https://todayai-labs.github.io/omni-life/paper/omni-life.pdf)
 
-- **Sources:** 277 synthetic and 123 real-world videos.
-- **Streaming:** 297 assistance episodes contain 500 required interventions, including 13 final counts. Another 103 episodes require silence.
-- **QA:** 400 Content questions and 400 Timing questions. Joint QA checks both answers for each episode.
+- **Sources:** 400 videos (277 synthetic and 123 real-world; 370 with source audio tracks and 30 silent-video clips verified with digital-silence handling where required).
+- **Streaming:** 297 assistance episodes contain 500 required interventions (487 event nodes and 13 terminal count checks); 103 episodes require silence throughout.
+- **Bilingual QA:** 1,600 turn-based QA items across Chinese and English (400 Content and 400 Timing per language). Joint QA checks both answers for each episode.
+- **Released raw model outputs (`results/r3.5/`):** 41 SHA-256-manifested files containing all 4,400 streaming session trajectories, 17,600 QA predictions, 14,000 voice-reminder sweep sessions across 5 models, 1,600 Blind QA records, 1,119 voice-vs-text latency replies across 6 models, and 6,400 sealed multi-judge scoring slots. Raw per-item human annotator records are excluded for participant privacy.
 
-Download the [dataset and media](https://huggingface.co/datasets/mengze-hong/omni-life) and browse the 11-model [main results](results/r3.4/summary.csv) and [ablations](results/r3.4/ablations.csv). Streaming uses scene-level **Full Correct** across 400 scenes. A scene passes when every required response is correct and on time, with no extra responses.
+| Model | Family | Interv. FC (297) | Silence (103) | Overall FC (400) | ZH Content | ZH Timing | ZH Joint | EN Content | EN Timing | EN Joint |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| SeedRealtime | API-based | 26.26% | 81.55% | 40.50% | 76.25% | 30.00% | 24.50% | 77.25% | 27.50% | 21.25% |
+| Gemini 3.8 Live | API-based | 5.05% | 97.09% | 28.75% | 86.50% | 47.25% | 43.00% | 88.00% | 49.00% | 45.25% |
+| Qwen3.8 Flash | API-based | 4.71% | 89.32% | 26.50% | 85.00% | 56.50% | 50.00% | 83.50% | 56.50% | 49.00% |
+| Sage-Interaction | Open-weight | 14.14% | 28.16% | 17.75% | 64.75% | 21.00% | 17.00% | 63.25% | 19.50% | 14.50% |
+| MOSS-VL | Open-weight | 9.76% | 79.61% | 27.75% | 43.75% | 21.75% | 11.25% | 44.25% | 23.50% | 11.75% |
+| MiniCPM-o 4.5 | Open-weight | 3.03% | 96.12% | 27.00% | 64.50% | 23.00% | 19.00% | 60.75% | 16.75% | 12.50% |
+| Venus-Omni | Open-weight | 3.70% | 88.35% | 25.50% | 63.50% | 23.00% | 20.00% | 46.00% | 20.75% | 13.00% |
+| Gander | Open-weight | 3.37% | 99.03% | 28.00% | 52.25% | 28.00% | 17.50% | 51.25% | 13.25% | 6.75% |
+| DuplexOmni (S1) | Open-weight | 1.68% | 0.00% | 1.25% | 28.00% | 5.00% | 1.00% | 32.75% | 15.75% | 6.50% |
+| AURA | Open-weight | 0.00% | 20.39% | 5.25% | 83.75% | 28.50% | 25.75% | 73.75% | 31.50% | 26.50% |
+| JoyAI | Open-weight | 0.00% | 0.00% | 0.00% | 78.50% | 19.25% | 16.00% | 73.00% | 25.75% | 19.75% |
+
+Browse the full [r3.5 raw output archive](results/r3.5/README.md) and summary CSVs ([main summary](results/r3.5/summary.csv), [14,000-session voice sweep](results/r3.5/voice-reminder-sweep.csv), [Blind QA](results/r3.5/ablations/blind-qa-summary.csv), [voice-vs-text latency](results/r3.5/ablations/voice-text-latency.csv)). Streaming uses scene-level **Full Correct** across 400 scenes: a scene passes when every required response is correct and on time, with no extra responses.
 
 ## Examples
 
@@ -41,20 +56,24 @@ Download the [dataset and media](https://huggingface.co/datasets/mengze-hong/omn
 
 ## Quick start
 
-Browse the [final r3.4 results and model outputs](results/r3.4/README.md). The command below reproduces the archived r3.3 results with Python 3.10+ and the Hugging Face CLI.
+Verify all **r3.5** paper tables, SHA-256 manifests, sanitized raw model outputs, 14,000 voice-reminder sweep sessions, ablations, and multi-judge sensitivity archives with a single command (Python 3.10+):
 
 ```sh
 git clone https://github.com/todayai-labs/omni-life.git
 cd omni-life
-python3 -m pip install huggingface_hub
-hf download mengze-hong/omni-life --repo-type dataset \
-  --revision 5f776e25cb1f1eb51b42bc2ddf82eab795544755 \
-  --include 'scenes.csv' --include 'qa/*' --include 'protocol/streaming-scoring.json' \
-  --local-dir ./omni-life-data
-python3 -m evaluation reproduce --dataset ./omni-life-data --check
+python3 -m evaluation.reproduce_r35 --check
 ```
 
-[Evaluation guide](evaluation/README.md) · [Per-model records](results/r3.4/README.md) · [Dataset and media verification](evaluation/README.md#verify-the-dataset)
+Optional: download the benchmark media and labels from Hugging Face (`mengze-hong/omni-life`):
+
+```sh
+python3 -m pip install huggingface_hub
+hf download mengze-hong/omni-life --repo-type dataset \
+  --include 'scenes.csv' --include 'qa/*' --include 'protocol/streaming-scoring.json' \
+  --local-dir ./omni-life-data
+```
+
+[r3.5 Results & Outputs](results/r3.5/README.md) · [Evaluation guide](evaluation/README.md) · [Historical r3.4 results](results/r3.4/README.md) · [Dataset and media verification](evaluation/README.md#verify-the-dataset)
 
 ## Citation
 

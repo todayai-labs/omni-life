@@ -1,0 +1,71 @@
+model,arm,group,scored,expected,correct,held_missing_audio_track,full_correct_pct
+Qwen3.8 Flash Realtime,B0,intervention,297,297,14,0,4.713804713804714
+Qwen3.8 Flash Realtime,B0,silence,103,103,92,0,89.32038834951456
+Qwen3.8 Flash Realtime,R0.5,intervention,297,297,13,0,4.377104377104377
+Qwen3.8 Flash Realtime,R0.5,silence,103,103,92,0,89.32038834951456
+Qwen3.8 Flash Realtime,R1,intervention,297,297,17,0,5.723905723905724
+Qwen3.8 Flash Realtime,R1,silence,103,103,92,0,89.32038834951456
+Qwen3.8 Flash Realtime,R2,intervention,297,297,16,0,5.3872053872053876
+Qwen3.8 Flash Realtime,R2,silence,103,103,93,0,90.29126213592232
+Qwen3.8 Flash Realtime,R3,intervention,297,297,15,0,5.05050505050505
+Qwen3.8 Flash Realtime,R3,silence,103,103,92,0,89.32038834951456
+Qwen3.8 Flash Realtime,R5,intervention,297,297,18,0,6.0606060606060606
+Qwen3.8 Flash Realtime,R5,silence,103,103,92,0,89.32038834951456
+Qwen3.8 Flash Realtime,Q-structured,intervention,297,297,19,0,6.397306397306397
+Qwen3.8 Flash Realtime,Q-structured,silence,103,103,92,0,89.32038834951456
+Gemini Live,B0,intervention,297,297,15,0,5.05050505050505
+Gemini Live,B0,silence,103,103,100,0,97.0873786407767
+Gemini Live,R0.5,intervention,297,297,4,2,1.3468013468013469
+Gemini Live,R0.5,silence,103,103,57,0,55.33980582524272
+Gemini Live,R1,intervention,297,297,4,1,1.3468013468013469
+Gemini Live,R1,silence,103,103,35,0,33.980582524271846
+Gemini Live,R2,intervention,297,297,19,10,6.397306397306397
+Gemini Live,R2,silence,103,103,32,0,31.067961165048544
+Gemini Live,R3,intervention,297,297,16,10,5.3872053872053876
+Gemini Live,R3,silence,103,103,38,0,36.89320388349515
+Gemini Live,R5,intervention,297,297,26,0,8.754208754208754
+Gemini Live,R5,silence,103,103,55,0,53.398058252427184
+Gemini Live,Q-structured,intervention,297,297,9,0,3.0303030303030303
+Gemini Live,Q-structured,silence,103,103,101,0,98.05825242718447
+MiniCPM-o 4.5,B0,intervention,297,297,9,0,3.0303030303030303
+MiniCPM-o 4.5,B0,silence,103,103,99,0,96.11650485436893
+MiniCPM-o 4.5,R0.5,intervention,297,297,27,0,9.090909090909092
+MiniCPM-o 4.5,R0.5,silence,103,103,52,0,50.48543689320388
+MiniCPM-o 4.5,R1,intervention,297,297,14,0,4.713804713804714
+MiniCPM-o 4.5,R1,silence,103,103,83,0,80.58252427184466
+MiniCPM-o 4.5,R2,intervention,297,297,15,0,5.05050505050505
+MiniCPM-o 4.5,R2,silence,103,103,93,0,90.29126213592232
+MiniCPM-o 4.5,R3,intervention,297,297,13,0,4.377104377104377
+MiniCPM-o 4.5,R3,silence,103,103,93,0,90.29126213592232
+MiniCPM-o 4.5,R5,intervention,297,297,13,0,4.377104377104377
+MiniCPM-o 4.5,R5,silence,103,103,92,0,89.32038834951456
+MiniCPM-o 4.5,Q-structured,intervention,297,297,12,0,4.040404040404041
+MiniCPM-o 4.5,Q-structured,silence,103,103,99,0,96.11650485436893
+Venus-Omni,B0,intervention,297,297,11,0,3.7037037037037037
+Venus-Omni,B0,silence,103,103,91,0,88.3495145631068
+Venus-Omni,R0.5,intervention,297,297,5,0,1.6835016835016836
+Venus-Omni,R0.5,silence,103,103,1,0,0.970873786407767
+Venus-Omni,R1,intervention,297,297,13,0,4.377104377104377
+Venus-Omni,R1,silence,103,103,27,0,26.21359223300971
+Venus-Omni,R2,intervention,297,297,6,0,2.0202020202020203
+Venus-Omni,R2,silence,103,103,8,0,7.766990291262136
+Venus-Omni,R3,intervention,297,297,2,0,0.6734006734006734
+Venus-Omni,R3,silence,103,103,3,0,2.912621359223301
+Venus-Omni,R5,intervention,297,297,11,0,3.7037037037037037
+Venus-Omni,R5,silence,103,103,35,0,33.980582524271846
+Venus-Omni,Q-structured,intervention,297,297,10,0,3.367003367003367
+Venus-Omni,Q-structured,silence,103,103,90,0,87.37864077669903
+SeedRealtime,B0,intervention,297,297,78,0,26.262626262626263
+SeedRealtime,B0,silence,103,103,84,0,81.55339805825243
+SeedRealtime,R0.5,intervention,297,297,85,0,28.61952861952862
+SeedRealtime,R0.5,silence,103,103,77,0,74.75728155339806
+SeedRealtime,R1,intervention,297,297,83,0,27.946127946127945
+SeedRealtime,R1,silence,103,103,78,0,75.72815533980582
+SeedRealtime,R2,intervention,297,297,82,0,27.60942760942761
+SeedRealtime,R2,silence,103,103,76,0,73.7864077669903
+SeedRealtime,R3,intervention,297,297,84,0,28.282828282828284
+SeedRealtime,R3,silence,103,103,79,0,76.69902912621359
+SeedRealtime,R5,intervention,297,297,81,0,27.272727272727273
+SeedRealtime,R5,silence,103,103,80,0,77.66990291262135
+SeedRealtime,Q-structured,intervention,297,297,73,0,24.579124579124578
+SeedRealtime,Q-structured,silence,103,103,86,0,83.49514563106796

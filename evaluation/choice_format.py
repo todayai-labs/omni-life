@@ -20,7 +20,7 @@ def parse_selected(raw, mode, allowed):
     return tuple(sorted(set(picks)))
 
 
-def parse_model_output(raw, mode, options):
+def parse_model_output(raw, mode, options, *, strict_legacy=False):
     """Read one explicit final selection, preserving multiplicity until validation."""
     if not isinstance(raw, str):
         return ()
@@ -30,12 +30,17 @@ def parse_model_output(raw, mode, options):
     if fenced:
         text = fenced[1].strip()
     text = re.sub(r"^(?:答案|ANSWER)\s*:\s*", "", text, flags=re.I).strip()
+    if not strict_legacy:
+        text = re.sub(r"[ \t\r\n;,、。.]+$", "", text)
     # A verbatim option echo still expresses exactly one choice.
-    echo = re.fullmatch(r"([A-L])[.、:]\s*(.+)", text, flags=re.I | re.S)
+    echo_pat = r"([A-L])[.、:]\s*(.+)" if strict_legacy else r"([A-L])(?:[.、:]|\s+)\s*(.+)"
+    echo = re.fullmatch(echo_pat, text, flags=re.I | re.S)
     if echo and echo[1].upper() in options:
         def normalized(value):
             return re.sub(r"\s+", "", unicodedata.normalize("NFKC", value)).rstrip("。.").casefold()
         label = echo[1].upper()
         if normalized(echo[2]) == normalized(options[label]):
             return (label,)
+    if not strict_legacy:
+        return parse_selected(text, mode, options)
     return parse_selected(text.removesuffix("。").removesuffix("."), mode, options)

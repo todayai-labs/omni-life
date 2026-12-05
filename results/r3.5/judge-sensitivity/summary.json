@@ -1,0 +1,208 @@
+{
+  "dataset_version": "20261125-r3.2",
+  "current_rubric_sha256": "f76105dd9e5d57133b995fd991ef5671efcf316ae272e37f8c8d81d009f6fc56",
+  "historical_rubric_sha256": "942de86792c972670f1f6a437d55db94440df23f4a3df8f6bf7d54bb1a0d0857",
+  "source_archive_sha256": "540543d6518f4f91ed8a3c744ee8f06235ae6f5a0771dc821214d9ac0a439fb0",
+  "selected": 592,
+  "individual_judge_requests_verified": 1776,
+  "selection_sources": {
+    "fresh": 58,
+    "historical_in_video": 258,
+    "ablation_compatible_historical": 246,
+    "ablation_fresh": 13,
+    "ablation_archived_clock": 17
+  },
+  "eligibility_counts": {
+    "same_recorded_task": 587,
+    "historical_rule_changed": 4,
+    "interrupted_audio": 1
+  },
+  "current_comparable_subset": {
+    "main": {
+      "selected": 315,
+      "per_judge": {
+        "deepseek-v4-flash": {
+          "correct": 147,
+          "incorrect": 158,
+          "pending": 10
+        },
+        "kimi-k3": {
+          "correct": 141,
+          "incorrect": 170,
+          "pending": 4
+        },
+        "gpt-6-astra": {
+          "correct": 101,
+          "incorrect": 214,
+          "pending": 0
+        },
+        "majority": {
+          "correct": 133,
+          "incorrect": 179,
+          "pending": 3
+        },
+        "released_primary": {
+          "correct": 120,
+          "incorrect": 194,
+          "pending": 1
+        }
+      },
+      "pairwise_agreement": {
+        "deepseek-v4-flash/kimi-k3": {
+          "jointly_decided": 303,
+          "agree": 272
+        },
+        "deepseek-v4-flash/gpt-6-astra": {
+          "jointly_decided": 305,
+          "agree": 257
+        },
+        "kimi-k3/gpt-6-astra": {
+          "jointly_decided": 311,
+          "agree": 259
+        }
+      },
+      "jointly_decided_majority_vs_released": 312,
+      "majority_differs_from_released": 31
+    },
+    "ablation": {
+      "selected": 272,
+      "per_judge": {
+        "deepseek-v4-flash": {
+          "correct": 168,
+          "incorrect": 99,
+          "pending": 5
+        },
+        "kimi-k3": {
+          "correct": 168,
+          "incorrect": 102,
+          "pending": 2
+        },
+        "gpt-6-astra": {
+          "correct": 120,
+          "incorrect": 151,
+          "pending": 1
+        },
+        "majority": {
+          "correct": 155,
+          "incorrect": 114,
+          "pending": 3
+        },
+        "released_primary": {
+          "correct": 157,
+          "incorrect": 114,
+          "pending": 1
+        }
+      },
+      "pairwise_agreement": {
+        "deepseek-v4-flash/kimi-k3": {
+          "jointly_decided": 267,
+          "agree": 240
+        },
+        "deepseek-v4-flash/gpt-6-astra": {
+          "jointly_decided": 267,
+          "agree": 217
+        },
+        "kimi-k3/gpt-6-astra": {
+          "jointly_decided": 269,
+          "agree": 218
+        }
+      },
+      "jointly_decided_majority_vs_released": 269,
+      "majority_differs_from_released": 25
+    }
+  },
+  "historical_panel": {
+    "main": {
+      "selected": 316,
+      "per_judge": {
+        "deepseek-v4-flash": {
+          "correct": 148,
+          "incorrect": 158,
+          "pending": 10
+        },
+        "kimi-k3": {
+          "correct": 142,
+          "incorrect": 170,
+          "pending": 4
+        },
+        "gpt-6-astra": {
+          "correct": 101,
+          "incorrect": 215,
+          "pending": 0
+        },
+        "majority": {
+          "correct": 134,
+          "incorrect": 179,
+          "pending": 3
+        },
+        "released_primary": {
+          "correct": 120,
+          "incorrect": 195,
+          "pending": 1
+        }
+      },
+      "pairwise_agreement": {
+        "deepseek-v4-flash/kimi-k3": {
+          "jointly_decided": 304,
+          "agree": 273
+        },
+        "deepseek-v4-flash/gpt-6-astra": {
+          "jointly_decided": 306,
+          "agree": 257
+        },
+        "kimi-k3/gpt-6-astra": {
+          "jointly_decided": 312,
+          "agree": 259
+        }
+      },
+      "jointly_decided_majority_vs_released": 313,
+      "majority_differs_from_released": 32
+    },
+    "ablation": {
+      "selected": 276,
+      "per_judge": {
+        "deepseek-v4-flash": {
+          "correct": 170,
+          "incorrect": 99,
+          "pending": 7
+        },
+        "kimi-k3": {
+          "correct": 170,
+          "incorrect": 103,
+          "pending": 3
+        },
+        "gpt-6-astra": {
+          "correct": 122,
+          "incorrect": 152,
+          "pending": 2
+        },
+        "majority": {
+          "correct": 157,
+          "incorrect": 115,
+          "pending": 4
+        },
+        "released_primary": {
+          "correct": 158,
+          "incorrect": 116,
+          "pending": 2
+        }
+      },
+      "pairwise_agreement": {
+        "deepseek-v4-flash/kimi-k3": {
+          "jointly_decided": 269,
+          "agree": 242
+        },
+        "deepseek-v4-flash/gpt-6-astra": {
+          "jointly_decided": 269,
+          "agree": 219
+        },
+        "kimi-k3/gpt-6-astra": {
+          "jointly_decided": 272,
+          "agree": 221
+        }
+      },
+      "jointly_decided_majority_vs_released": 271,
+      "majority_differs_from_released": 26
+    }
+  }
+}

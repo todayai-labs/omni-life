@@ -1,6 +1,6 @@
 # Model results (r3.3 archive)
 
-[Latest r3.4 results](r3.4/README.md)
+[Latest r3.5 results](r3.5/README.md) · [r3.4 archive](r3.4/README.md)
 
 [Main summary](summary.csv) · [Input ablations](ablations.csv) · [Paper analysis values](paper.json)
 
@@ -16,7 +16,6 @@ The model comparison uses Chinese QA with 400 items per track and 400 determined
 
 | Respondent | Streaming Full Correct | Content | Timing | Joint |
 |---|---:|---:|---:|---:|
-| Human (human-002) | 70.25% (281/400) | 89.75% (359/400) | 74.75% (299/400) | 69.00% (276/400) |
 | MiniCPM-o 4.5 | 27.75% | 73.25% | 30.50% | 24.50% |
 | Qwen3.8 Flash | 27.25% | 84.75% | 56.50% | 49.75% |
 | Gander | 27.00% | 48.25% | 27.25% | 15.75% |
@@ -36,7 +35,6 @@ The model comparison uses Chinese QA with 400 items per track and 400 determined
 | `<model>/ablations.jsonl` | Input condition, scene verdict, available original capture and supplemental evidence |
 | `scene-groups.csv` | Scenario and service population for all 400 scenes |
 | `judge-panel.csv` | Four original-protocol assessments for each of 1,600 model and scene pairs |
-| `human-baseline.csv` | Observed reviewer counts by track |
 
 `score_source` identifies the evidence used for each scene. The main comparison uses 4,329 original-protocol assessments and 71 supplemental assessments. The 18 input ablations use 6,967 original-protocol assessments and 233 supplemental assessments. Supplemental routes include explicit terminal controls, provider-specific media commits and zero-valued PCM for silent source clips. They can change model behavior. Event diagnostics and deadline replay use original captures. Judge sensitivity uses scenes with a decision from every judge within each model. An empty judge cell means the score is unresolved.
 
@@ -44,7 +42,7 @@ Run `python3 -m evaluation reproduce --dataset ./omni-life-data --check` to repl
 
 ## Human baseline
 
-The adjusted human-002 row assigns credit to seven unverified Content items (six blank and one with an unverified prompt version) and to seven unsubmitted Streaming scenes. Five of the seven adjusted Content items have correct Timing answers. The 16 submitted Streaming follow-ups were scored separately: six correct and ten incorrect. Observed counts before adjustment are Streaming 274/393, Content 352/393, Timing 299/400, and Joint 271/393.
+Aggregate human baseline figures are reported in the technical report; raw per-item human annotator records are excluded from public archives for participant privacy.
 
 ## Gemini 3.8 Live
 

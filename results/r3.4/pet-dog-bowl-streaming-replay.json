@@ -132,10 +132,6 @@
     "realtime-venus-omni": {
       "full_correct": false,
       "replies_in_changed_windows": []
-    },
-    "human-002": {
-      "full_correct": false,
-      "replies_in_changed_windows": []
     }
   }
 }
