@@ -78,7 +78,7 @@
 .dl-score-label { color:#4f6a79; font-size:11px; font-weight:600; line-height:1.25; }
 .dl-score>strong { display:block; color:#2b5a76; font-size:clamp(72px,6.3vw,92px); font-weight:470; line-height:.92; letter-spacing:-.065em; white-space:nowrap; font-variant-numeric:tabular-nums; }
 .dl-score>strong>span { font-size:.58em; letter-spacing:-.04em; margin-left:2px; }
-.dl-takeaway p { font-size:clamp(17px,1.38vw,20px); line-height:1.33; letter-spacing:-.018em; color:#243e4c; }
+.dl-takeaway p { font-size:clamp(17px,1.38vw,20px); line-height:1.33; letter-spacing:-.018em; color:#243e4c; text-wrap:balance; }
 .dl-takeaway b { font-weight:650; }
 .dl-finding-link { display:block; margin-top:11px; font-size:12px; color:#4d6b7d; }
 .dl-finding:hover .dl-finding-link { text-decoration:underline; text-underline-offset:3px; }
