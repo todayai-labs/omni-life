@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<p align="center"><a href="https://todayai-labs.github.io/omni-life/">Project page</a> &nbsp;·&nbsp; <a href="https://todayai-labs.github.io/omni-life/paper/omni-life.pdf">Technical Report (PDF)</a> &nbsp;·&nbsp; <a href="https://arxiv.org/html/2611.02835v1">arXiv</a> &nbsp;·&nbsp; <a href="https://huggingface.co/datasets/mengze-hong/omni-life">Hugging Face dataset</a> &nbsp;·&nbsp; <a href="results/benchmark/README.md">Benchmark Results</a></p>
+<p align="center"><a href="https://todayai-labs.github.io/omni-life/">Project page</a> &nbsp;·&nbsp; <a href="https://todayai-labs.github.io/omni-life/paper/omni-life.pdf">Technical Report (PDF)</a> &nbsp;·&nbsp; <a href="https://arxiv.org/html/2611.02835v1">arXiv</a> &nbsp;·&nbsp; <a href="https://huggingface.co/datasets/mengze-hong/omni-life">Hugging Face dataset</a> &nbsp;·&nbsp; <a href="results/README.md">Results</a></p>
 
 <p align="center">
   <a href="https://todayai-labs.github.io/omni-life/media/overview.mp4">
@@ -20,14 +20,14 @@ Omni-Life tests whether real-time omnimodal assistants can **provide useful help
 
 <a href="assets/readme/benchmark-pipeline.png"><img src="assets/readme/benchmark-pipeline.png" width="100%" alt="Omni-Life construction pipeline from the paper: support needs guide scenario design; synthetic and real-world videos receive temporal annotations and paired content/timing QA." /></a>
 
-## Dataset and evaluation (Omni-Life Benchmark)
+## Dataset and evaluation
 
-[Hugging Face dataset release](https://huggingface.co/datasets/mengze-hong/omni-life) · [Benchmark raw output archive & summary](results/benchmark/README.md) · [Technical Report PDF](https://todayai-labs.github.io/omni-life/paper/omni-life.pdf)
+[Hugging Face dataset](https://huggingface.co/datasets/mengze-hong/omni-life) · [Raw output archive & summary](results/README.md) · [Technical Report PDF](https://todayai-labs.github.io/omni-life/paper/omni-life.pdf)
 
-- **Sources:** 400 videos (277 synthetic and 123 real-world; 370 with source audio tracks and 30 silent-video clips verified with digital-silence handling where required).
+- **Sources:** 400 videos (277 synthetic and 123 real-world; 370 with source audio tracks and 30 silent-video clips standardized with digital silence).
 - **Streaming:** 297 assistance episodes contain 500 required interventions (487 event nodes and 13 terminal count checks); 103 episodes require silence throughout.
-- **Bilingual QA:** 1,600 turn-based QA items across Chinese and English (400 Content and 400 Timing per language). Joint QA checks both answers for each episode.
-- **Released raw model outputs (`results/benchmark/`):** 41 SHA-256-manifested files containing all 4,400 streaming session trajectories, 17,600 QA predictions, 14,000 voice-reminder sweep sessions across 5 models, 1,600 Blind QA records, 1,119 voice-vs-text latency replies across 6 models, and 6,400 sealed multi-judge scoring slots. Raw per-item human annotator records are excluded for participant privacy.
+- **Bilingual QA:** 1,600 turn-based QA items across Chinese and English (400 Content and 400 Timing per language). Joint QA requires both answers for an episode to be correct.
+- **Released raw model outputs (`results/`):** 41 SHA-256-verified files covering all 4,400 streaming trajectories, 17,600 QA predictions, 14,000 voice-reminder sweep sessions across 5 models, 1,600 Blind QA records, 1,119 voice-vs-text latency replies across 6 models, and 6,400 sealed multi-judge scoring slots. Raw human annotator records are excluded for participant privacy.
 
 | Model | Family | Interv. FC (297) | Silence (103) | Overall FC (400) | ZH Content | ZH Timing | ZH Joint | EN Content | EN Timing | EN Joint |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -43,7 +43,7 @@ Omni-Life tests whether real-time omnimodal assistants can **provide useful help
 | AURA | Open-weight | 0.00% | 20.39% | 5.25% | 83.75% | 28.50% | 25.75% | 73.75% | 31.50% | 26.50% |
 | JoyAI | Open-weight | 0.00% | 0.00% | 0.00% | 78.50% | 19.25% | 16.00% | 73.00% | 25.75% | 19.75% |
 
-Browse the full [Omni-Life Benchmark raw output archive](results/benchmark/README.md) and summary CSVs ([main summary](results/benchmark/summary.csv), [14,000-session voice sweep](results/benchmark/voice-reminder-sweep.csv), [Blind QA](results/benchmark/ablations/blind-qa-summary.csv), [voice-vs-text latency](results/benchmark/ablations/voice-text-latency.csv)). Streaming uses scene-level **Full Correct** across 400 scenes: a scene passes when every required response is correct and on time, with no extra responses.
+Browse the full [raw output archive](results/README.md) and summary CSVs ([main summary](results/summary.csv), [14,000-session voice sweep](results/voice-reminder-sweep.csv), [Blind QA](results/ablations/blind-qa-summary.csv), [voice-vs-text latency](results/ablations/voice-text-latency.csv)). Streaming uses scene-level **Full Correct** across 400 scenes: a scene passes when every required response is correct and on time, with no extra responses.
 
 ## Examples
 
@@ -56,12 +56,12 @@ Browse the full [Omni-Life Benchmark raw output archive](results/benchmark/READM
 
 ## Quick start
 
-Verify all **Omni-Life Benchmark** paper tables, SHA-256 manifests, sanitized raw model outputs, 14,000 voice-reminder sweep sessions, ablations, and multi-judge sensitivity archives with a single command (Python 3.10+):
+Verify all paper tables, SHA-256 manifests, sanitized raw model outputs, 14,000 voice-reminder sweep sessions, ablations, and multi-judge sensitivity archives with a single command (Python 3.10+):
 
 ```sh
 git clone https://github.com/todayai-labs/omni-life.git
 cd omni-life
-python3 -m evaluation.reproduce_benchmark --check
+python3 -m evaluation reproduce --check
 ```
 
 Optional: download the benchmark media and labels from Hugging Face (`mengze-hong/omni-life`):
@@ -71,16 +71,17 @@ python3 -m pip install huggingface_hub
 hf download mengze-hong/omni-life --repo-type dataset \
   --include 'scenes.csv' --include 'qa/*' --include 'protocol/streaming-scoring.json' \
   --local-dir ./omni-life-data
+python3 -m evaluation validate-data --dataset ./omni-life-data
 ```
 
-[Benchmark Results & Outputs](results/benchmark/README.md) · [Evaluation guide](evaluation/README.md) · [Dataset and media verification](evaluation/README.md#verify-the-dataset)
+[Results & Raw Outputs](results/README.md) · [Evaluation guide](evaluation/README.md)
 
 ## Citation
 
-Use the [paper’s BibTeX entry](https://huggingface.co/datasets/mengze-hong/omni-life#citation) when citing Omni-Life.
+Use the [paper's BibTeX entry](https://huggingface.co/datasets/mengze-hong/omni-life#citation) when citing Omni-Life.
 
 ## License
 
-Evaluation code uses [Apache-2.0](LICENSE). The [Hugging Face dataset card](https://huggingface.co/datasets/mengze-hong/omni-life#access-privacy-and-rights) gives the terms for data, media and benchmark results.
+Evaluation code uses [Apache-2.0](LICENSE). The [Hugging Face dataset card](https://huggingface.co/datasets/mengze-hong/omni-life#access-privacy-and-rights) specifies the terms for data, media, and benchmark results.
 
 <p align="center"><sub><a href="https://today.ai">Today</a> &nbsp;·&nbsp; Omni-Life</sub></p>
