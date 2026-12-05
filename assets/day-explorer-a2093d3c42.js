@@ -277,7 +277,7 @@
     explorer.querySelectorAll('[data-dy-case]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.dyCase)===i)));
     el('title').textContent=c.title;
     el('source').textContent=c.environment+' · '+(c.sourceType==='real'?'Real-world':'Synthetic')+' video excerpt';
-    el('record').href='https://github.com/todayai-labs/omni-life/blob/393cdd4e48c5fd605fc3366e54fe6eb5ea0407de/'+c.recordPath;
+    el('record').href='https://huggingface.co/datasets/mengze-hong/omni-life/blob/main/streaming-labels/'+c.id+'.json';
     video.poster=c.keyframes[0].frame;video.src=c.media;video.setAttribute('aria-label',c.title+' film excerpt');
     makeTimeline();changeLanguage(language);updateControls();
     if(scroll)document.getElementById('day-player').scrollIntoView({block:'start'});
