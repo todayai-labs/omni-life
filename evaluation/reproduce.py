@@ -18,6 +18,24 @@ FORBIDDEN_PATTERNS = [
     ("private_endpoint", re.compile(r"neorouter|tokenhub|101\.200\.|35\.92\.|43\.156\.")),
 ]
 
+NON_OUTPUT_FORBIDDEN = re.compile(
+    r"[\u4e00-\u9fff]|r3\.[0-9]|r35|R3\.5|Thinker|historical_output|proven_failure|"
+    r"matched-stream-verdicts|adjudication_note|review_note|basis_zh|gemini_historical",
+    re.I,
+)
+RAW_OUTPUT_FIELDS = {"raw_output", "audio_onset_asr_native_text", "record", "capture_audit"}
+
+EXPECTED_EXCLUSIVE_WINS = {
+    "seed-realtime": 31,
+    "sage-interaction": 16,
+    "moss-vl-realtime": 2,
+    "realtime-venus-omni": 2,
+    "duplexomni-s1": 2,
+    "gemini-3.8-live": 1,
+    "qwen3.8-omni-flash-realtime": 1,
+    "gander": 1,
+}
+
 EXPECTED_TABLE4 = {
     "seed-realtime": (40.50, 26.26, 81.55, 24.50, 76.25, 30.00, 21.25, 77.25, 27.50),
     "gemini-3.8-live": (28.75, 5.05, 97.09, 43.00, 86.50, 47.25, 45.25, 88.00, 49.00),
@@ -94,13 +112,31 @@ def verify_hygiene(results_dir: Path) -> int:
     for fp in sorted(results_dir.rglob("*")):
         if not fp.is_file() or fp.name == "manifest.sha256":
             continue
+        rel = fp.relative_to(results_dir).as_posix()
         raw = gzip.decompress(fp.read_bytes()) if fp.suffix == ".gz" else fp.read_bytes()
         text = raw.decode("utf-8", errors="ignore")
         scanned += 1
         for pat_name, pat in FORBIDDEN_PATTERNS:
             m = pat.search(text)
             if m:
-                raise AssertionError(f"Privacy/hygiene violation [{pat_name}] in {fp.relative_to(results_dir)}: {m.group(0)!r}")
+                raise AssertionError(f"Privacy/hygiene violation [{pat_name}] in {rel}: {m.group(0)!r}")
+        if rel.endswith(".jsonl.gz"):
+            for ln, line in enumerate(text.splitlines(), 1):
+                if not line.strip():
+                    continue
+                obj = json.loads(line)
+                for k, v in obj.items():
+                    if k in RAW_OUTPUT_FIELDS:
+                        continue
+                    sv = json.dumps(v, ensure_ascii=False) if not isinstance(v, str) else v
+                    m2 = NON_OUTPUT_FORBIDDEN.search(sv)
+                    if m2:
+                        raise AssertionError(f"Non-output hygiene violation in {rel}:{ln} [{k}]: {m2.group(0)!r}")
+        else:
+            for ln, line in enumerate(text.splitlines(), 1):
+                m2 = NON_OUTPUT_FORBIDDEN.search(line)
+                if m2:
+                    raise AssertionError(f"Metadata hygiene violation in {rel}:{ln}: {m2.group(0)!r}")
     return scanned
 
 
@@ -197,6 +233,22 @@ def verify_judge_sensitivity(results_dir: Path):
     assert s["current_comparable_subset"]["main"]["pairwise_agreement"]["deepseek-v4-flash/kimi-k3"]["agree"] == 272
 
 
+def verify_task_regime_and_failure_counts(results_dir: Path):
+    solved_by = {}
+    inter_ids = set()
+    for model in EXPECTED_TABLE4:
+        recs = [json.loads(l) for l in gzip.decompress((results_dir / "streaming" / f"{model}.jsonl.gz").read_bytes()).decode("utf-8").splitlines() if l.strip()]
+        for r in recs:
+            if r["group"] == "intervention":
+                inter_ids.add(r["case_id"])
+                if r["full_correct"]:
+                    solved_by.setdefault(r["case_id"], []).append(model)
+    unsolved = len(inter_ids) - len(solved_by)
+    assert len(inter_ids) == 297 and unsolved == 181, f"Expected 181/297 unsolved, got {unsolved}/{len(inter_ids)}"
+    excl = Counter(ms[0] for ms in solved_by.values() if len(ms) == 1)
+    assert dict(excl) == EXPECTED_EXCLUSIVE_WINS, f"Exclusive win mismatch: {dict(excl)}"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results-dir", type=Path, default=Path(__file__).resolve().parent.parent / "results")
@@ -209,12 +261,13 @@ def main():
     verify_blind_qa_and_latency(args.results_dir)
     verify_table14_voice_sweep(args.results_dir)
     verify_judge_sensitivity(args.results_dir)
+    verify_task_regime_and_failure_counts(args.results_dir)
 
     print(f"PASS: manifest verified ({n_manifest} files)")
-    print(f"PASS: privacy & hygiene gate ({n_clean} files scanned, 0 leaks, 0 human records)")
+    print(f"PASS: privacy & hygiene gate ({n_clean} files scanned, 0 leaks, 0 internal notes, 0 human records)")
     print("PASS: Table 4 & Table 6 reproduced (11 models x 400 streaming + 17,600 QA)")
     print("PASS: Table 11 (1,600 Blind QA) & Table 12 (1,119 latency replies) reproduced")
-    print("PASS: Table 14 (14,000 voice-reminder sweep sessions) & Appendix A.4 (6,400 judge slots) reproduced")
+    print("PASS: Table 14 (14,000 voice-reminder sweep sessions), Appendix A.4 (6,400 judge slots), & exclusive wins reproduced")
 
 
 if __name__ == "__main__":

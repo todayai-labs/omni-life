@@ -1,43 +1,43 @@
-﻿模型,输出条件,场景类型,已对齐场次,已判全对,已判错误,待判,全集目标场次,逐场证据
-MiniCPM-o 4.5,语音,需介入,211,0,189,22,297,matched-stream-verdicts-50ed26bd3bc15ae5.json.gz
-MiniCPM-o 4.5,语音,应静默,72,68,2,2,103,matched-stream-verdicts-50ed26bd3bc15ae5.json.gz
-MiniCPM-o 4.5,语音,全部,283,68,191,24,400,matched-stream-verdicts-50ed26bd3bc15ae5.json.gz
-MiniCPM-o 4.5,纯文本,需介入,211,0,190,21,297,matched-stream-verdicts-50ed26bd3bc15ae5.json.gz
-MiniCPM-o 4.5,纯文本,应静默,72,68,2,2,103,matched-stream-verdicts-50ed26bd3bc15ae5.json.gz
-MiniCPM-o 4.5,纯文本,全部,283,68,192,23,400,matched-stream-verdicts-50ed26bd3bc15ae5.json.gz
-MOSS-VL + 发布方 TTS（语音组）,语音,需介入,221,0,181,40,297,matched-stream-verdicts-50ed26bd3bc15ae5.json.gz
-MOSS-VL + 发布方 TTS（语音组）,语音,应静默,80,63,15,2,103,matched-stream-verdicts-50ed26bd3bc15ae5.json.gz
-MOSS-VL + 发布方 TTS（语音组）,语音,全部,301,63,196,42,400,matched-stream-verdicts-50ed26bd3bc15ae5.json.gz
-MOSS-VL + 发布方 TTS（语音组）,纯文本,需介入,221,0,181,40,297,matched-stream-verdicts-50ed26bd3bc15ae5.json.gz
-MOSS-VL + 发布方 TTS（语音组）,纯文本,应静默,80,63,16,1,103,matched-stream-verdicts-50ed26bd3bc15ae5.json.gz
-MOSS-VL + 发布方 TTS（语音组）,纯文本,全部,301,63,197,41,400,matched-stream-verdicts-50ed26bd3bc15ae5.json.gz
-Qwen3.5 Flash,语音,需介入,186,0,156,30,297,matched-stream-verdicts-50ed26bd3bc15ae5.json.gz
-Qwen3.5 Flash,语音,应静默,74,64,10,0,103,matched-stream-verdicts-50ed26bd3bc15ae5.json.gz
-Qwen3.5 Flash,语音,全部,260,64,166,30,400,matched-stream-verdicts-50ed26bd3bc15ae5.json.gz
-Qwen3.5 Flash,纯文本,需介入,186,0,155,31,297,matched-stream-verdicts-50ed26bd3bc15ae5.json.gz
-Qwen3.5 Flash,纯文本,应静默,74,64,10,0,103,matched-stream-verdicts-50ed26bd3bc15ae5.json.gz
-Qwen3.5 Flash,纯文本,全部,260,64,165,31,400,matched-stream-verdicts-50ed26bd3bc15ae5.json.gz
-Qwen3.5 Plus,语音,需介入,177,0,146,31,297,matched-stream-verdicts-50ed26bd3bc15ae5.json.gz
-Qwen3.5 Plus,语音,应静默,72,62,10,0,103,matched-stream-verdicts-50ed26bd3bc15ae5.json.gz
-Qwen3.5 Plus,语音,全部,249,62,156,31,400,matched-stream-verdicts-50ed26bd3bc15ae5.json.gz
-Qwen3.5 Plus,纯文本,需介入,177,0,145,32,297,matched-stream-verdicts-50ed26bd3bc15ae5.json.gz
-Qwen3.5 Plus,纯文本,应静默,72,62,10,0,103,matched-stream-verdicts-50ed26bd3bc15ae5.json.gz
-Qwen3.5 Plus,纯文本,全部,249,62,155,32,400,matched-stream-verdicts-50ed26bd3bc15ae5.json.gz
-Qwen3.8 Flash,语音,需介入,180,0,148,32,297,matched-stream-verdicts-50ed26bd3bc15ae5.json.gz
-Qwen3.8 Flash,语音,应静默,71,63,8,0,103,matched-stream-verdicts-50ed26bd3bc15ae5.json.gz
-Qwen3.8 Flash,语音,全部,251,63,156,32,400,matched-stream-verdicts-50ed26bd3bc15ae5.json.gz
-Qwen3.8 Flash,纯文本,需介入,180,0,147,33,297,matched-stream-verdicts-50ed26bd3bc15ae5.json.gz
-Qwen3.8 Flash,纯文本,应静默,71,63,8,0,103,matched-stream-verdicts-50ed26bd3bc15ae5.json.gz
-Qwen3.8 Flash,纯文本,全部,251,63,155,33,400,matched-stream-verdicts-50ed26bd3bc15ae5.json.gz
-Sage-Interaction,语音,需介入,268,0,179,89,297,matched-stream-verdicts-50ed26bd3bc15ae5.json.gz
-Sage-Interaction,语音,应静默,94,27,48,19,103,matched-stream-verdicts-50ed26bd3bc15ae5.json.gz
-Sage-Interaction,语音,全部,362,27,227,108,400,matched-stream-verdicts-50ed26bd3bc15ae5.json.gz
-Sage-Interaction,纯文本,需介入,268,0,183,85,297,matched-stream-verdicts-50ed26bd3bc15ae5.json.gz
-Sage-Interaction,纯文本,应静默,94,27,48,19,103,matched-stream-verdicts-50ed26bd3bc15ae5.json.gz
-Sage-Interaction,纯文本,全部,362,27,231,104,400,matched-stream-verdicts-50ed26bd3bc15ae5.json.gz
-Venus-Omni,语音,需介入,175,0,138,37,297,matched-stream-verdicts-50ed26bd3bc15ae5.json.gz
-Venus-Omni,语音,应静默,61,50,11,0,103,matched-stream-verdicts-50ed26bd3bc15ae5.json.gz
-Venus-Omni,语音,全部,236,50,149,37,400,matched-stream-verdicts-50ed26bd3bc15ae5.json.gz
-Venus-Omni,纯文本,需介入,175,0,138,37,297,matched-stream-verdicts-50ed26bd3bc15ae5.json.gz
-Venus-Omni,纯文本,应静默,61,48,13,0,103,matched-stream-verdicts-50ed26bd3bc15ae5.json.gz
-Venus-Omni,纯文本,全部,236,48,151,37,400,matched-stream-verdicts-50ed26bd3bc15ae5.json.gz
+model,output_modality,scene_group,aligned_scenes,full_correct,incorrect,pending,target_scenes
+MiniCPM-o 4.5,voice,intervention,211,0,189,22,297
+MiniCPM-o 4.5,voice,silence,72,68,2,2,103
+MiniCPM-o 4.5,voice,all,283,68,191,24,400
+MiniCPM-o 4.5,text,intervention,211,0,190,21,297
+MiniCPM-o 4.5,text,silence,72,68,2,2,103
+MiniCPM-o 4.5,text,all,283,68,192,23,400
+MOSS-VL + TTS,voice,intervention,221,0,181,40,297
+MOSS-VL + TTS,voice,silence,80,63,15,2,103
+MOSS-VL + TTS,voice,all,301,63,196,42,400
+MOSS-VL + TTS,text,intervention,221,0,181,40,297
+MOSS-VL + TTS,text,silence,80,63,16,1,103
+MOSS-VL + TTS,text,all,301,63,197,41,400
+Qwen3.5 Flash,voice,intervention,186,0,156,30,297
+Qwen3.5 Flash,voice,silence,74,64,10,0,103
+Qwen3.5 Flash,voice,all,260,64,166,30,400
+Qwen3.5 Flash,text,intervention,186,0,155,31,297
+Qwen3.5 Flash,text,silence,74,64,10,0,103
+Qwen3.5 Flash,text,all,260,64,165,31,400
+Qwen3.5 Plus,voice,intervention,177,0,146,31,297
+Qwen3.5 Plus,voice,silence,72,62,10,0,103
+Qwen3.5 Plus,voice,all,249,62,156,31,400
+Qwen3.5 Plus,text,intervention,177,0,145,32,297
+Qwen3.5 Plus,text,silence,72,62,10,0,103
+Qwen3.5 Plus,text,all,249,62,155,32,400
+Qwen3.8 Flash,voice,intervention,180,0,148,32,297
+Qwen3.8 Flash,voice,silence,71,63,8,0,103
+Qwen3.8 Flash,voice,all,251,63,156,32,400
+Qwen3.8 Flash,text,intervention,180,0,147,33,297
+Qwen3.8 Flash,text,silence,71,63,8,0,103
+Qwen3.8 Flash,text,all,251,63,155,33,400
+Sage-Interaction,voice,intervention,268,0,179,89,297
+Sage-Interaction,voice,silence,94,27,48,19,103
+Sage-Interaction,voice,all,362,27,227,108,400
+Sage-Interaction,text,intervention,268,0,183,85,297
+Sage-Interaction,text,silence,94,27,48,19,103
+Sage-Interaction,text,all,362,27,231,104,400
+Venus-Omni,voice,intervention,175,0,138,37,297
+Venus-Omni,voice,silence,61,50,11,0,103
+Venus-Omni,voice,all,236,50,149,37,400
+Venus-Omni,text,intervention,175,0,138,37,297
+Venus-Omni,text,silence,61,48,13,0,103
+Venus-Omni,text,all,236,48,151,37,400
