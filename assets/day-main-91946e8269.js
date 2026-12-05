@@ -42,11 +42,13 @@
   dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
   dialog.addEventListener('close',()=>{const v=body.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load();}body.replaceChildren();});
   const metric=document.getElementById('metric');
+  const scoreKeys=['full_all','interv_fc','silence_success','zh_joint_qa','en_joint_qa'];
   function showTable() {
     const table=document.getElementById('scores');
-    table.replaceChildren(...[...models].sort((a,b)=>b[metric.value]-a[metric.value]).map(model=>{
+    const key=metric.value;
+    table.replaceChildren(...[...models].sort((a,b)=>(b[key]??-1)-(a[key]??-1)).map(model=>{
       const row=document.createElement('tr');
-      [model.model,...['full_correct','intervention_recall','intervention_f1','silence_success','joint_qa'].map(k=>model[k].toFixed(2))].forEach(s=>{
+      [model.model,...scoreKeys.map(k=>model[k]==null?'—':model[k].toFixed(2))].forEach(s=>{
         const cell=document.createElement('td'); cell.textContent=s;row.append(cell);
       });return row;
     }));
