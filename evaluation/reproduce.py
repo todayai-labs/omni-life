@@ -249,6 +249,31 @@ def verify_task_regime_and_failure_counts(results_dir: Path):
     assert dict(excl) == EXPECTED_EXCLUSIVE_WINS, f"Exclusive win mismatch: {dict(excl)}"
 
 
+def verify_voice_tolerance(results_dir: Path):
+    vt_rows = list(csv.DictReader((results_dir / "ablations/voice-tolerance-6model.csv").open(encoding="utf-8")))
+    assert len(vt_rows) == 6
+    slug_map = {
+        "seed-realtime": "seed-realtime.jsonl.gz",
+        "sage": "sage-interaction.jsonl.gz",
+        "moss-vl-realtime": "moss-vl-realtime.jsonl.gz",
+        "qwen3.8-omni-flash-realtime": "qwen3.8-omni-flash-realtime.jsonl.gz",
+        "venus-omni": "realtime-venus-omni.jsonl.gz",
+        "minicpm": "minicpm-o-4.5-local.jsonl.gz",
+    }
+    for row in vt_rows:
+        hits = [int(row[f"hit_{d}s"]) for d in (0, 1, 2, 5, 10)]
+        assert hits == sorted(hits) and int(row["events_total"]) == 487
+        recs = [json.loads(l) for l in gzip.decompress((results_dir / "streaming" / slug_map[row["model"]]).read_bytes()).decode("utf-8").splitlines() if l.strip()]
+        iv = Counter(r["outcome_code"] for r in recs if r["group"] == "intervention")
+        si_pass = sum(1 for r in recs if r["group"] == "silence" and r["full_correct"])
+        assert int(row["scene_pass"]) == iv["pass"]
+        assert int(row["scene_no_timely_speech"]) == iv["no_timely_speech"]
+        assert int(row["scene_content_incorrect"]) == iv["content_incorrect"]
+        assert int(row["scene_outside_or_extra"]) == iv["outside_allowed_windows"] + iv["extra_replies"]
+        assert int(row["scene_scored_incorrect"]) == iv["scored_incorrect"]
+        assert int(row["silence_pass"]) == si_pass
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results-dir", type=Path, default=Path(__file__).resolve().parent.parent / "results")
@@ -262,13 +287,14 @@ def main():
     verify_table14_voice_sweep(args.results_dir)
     verify_judge_sensitivity(args.results_dir)
     verify_task_regime_and_failure_counts(args.results_dir)
+    verify_voice_tolerance(args.results_dir)
 
     print(f"PASS: manifest verified ({n_manifest} files)")
     print(f"PASS: privacy & hygiene gate ({n_clean} files scanned, 0 leaks, 0 internal notes, 0 human records)")
     print("PASS: Table 3 & Table 5 reproduced (11 models x 400 streaming + 17,600 QA)")
     print("PASS: Table 3, Table 5, & Table 10 (11 models x 400 streaming + 17,600 QA + exclusive wins) reproduced")
     print("PASS: Table 11 (1,600 Blind QA) & Table 12 (1,119 latency replies) reproduced")
-    print("PASS: Table 13 (14,000 voice-reminder sweep sessions) & Appendix A.4 (6,400 judge slots) reproduced")
+    print("PASS: Table 13 (14,000 voice-reminder sweep) & Table 14 (6-model voice tolerance) reproduced")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,7 @@
+model,display_name,events_total,hit_0s,hit_1s,hit_2s,hit_5s,hit_10s,pct_0s,pct_1s,pct_2s,pct_5s,pct_10s,gain_10s_pp,still_unmatched_10s_pct,interv_scenes,scene_pass,scene_no_timely_speech,scene_content_incorrect,scene_outside_or_extra,scene_scored_incorrect,silence_pass
+seed-realtime,SeedRealtime,487,125,145,161,180,191,25.67,29.77,33.06,36.96,39.22,13.55,60.78,297,78,203,11,5,0,84
+sage,Sage-Interaction,487,159,217,227,248,273,32.65,44.56,46.61,50.92,56.06,23.41,43.94,297,42,185,48,19,3,29
+moss-vl-realtime,MOSS-VL + TTS,487,82,89,106,121,133,16.84,18.28,21.77,24.85,27.31,10.47,72.69,297,29,241,6,16,5,82
+qwen3.8-omni-flash-realtime,Qwen3.8 Flash,487,50,58,60,69,78,10.27,11.91,12.32,14.17,16.02,5.75,83.98,297,14,258,17,8,0,92
+venus-omni,Venus-Omni,487,36,43,45,51,54,7.39,8.83,9.24,10.47,11.09,3.7,88.91,297,11,246,0,1,39,91
+minicpm,MiniCPM-o 4.5,487,23,35,43,50,58,4.72,7.19,8.83,10.27,11.91,7.19,88.09,297,9,279,6,0,3,99
