@@ -233,6 +233,71 @@ def verify_judge_sensitivity(results_dir: Path):
     assert s["current_comparable_subset"]["main"]["pairwise_agreement"]["deepseek-v4-flash/kimi-k3"]["agree"] == 272
 
 
+def verify_table4_diagnostics(results_dir: Path):
+    import re
+    src = {}
+    for p in sorted((results_dir / "qa").glob("*.jsonl.gz")):
+        for line in gzip.decompress(p.read_bytes()).decode("utf-8").splitlines():
+            if not line.strip():
+                continue
+            r = json.loads(line)
+            m = re.match(r"qa_[ct]_(real|syn\w*?)_(.+)$", r["qa_id"])
+            if m:
+                src[r["case_id"]] = "real" if m.group(1) == "real" else "syn"
+    assert sum(v == "syn" for v in src.values()) == 277 and sum(v == "real" for v in src.values()) == 123
+
+    expected_t4 = {
+        "gander": (1, 160, 0, 62, 0, 32, 9, 1),
+        "moss-vl-realtime": (12, 119, 0, 5, 3, 17, 22, 7),
+        "minicpm-o-4.5-local": (9, 216, 0, 75, 0, 32, 6, 3),
+        "realtime-venus-omni": (9, 220, 1, 74, 1, 25, 8, 3),
+        "sage-interaction": (32, 206, 18, 66, 3, 2, 33, 9),
+        "aura": (0, 238, 0, 43, 0, 8, 0, 0),
+        "duplexomni-s1": (1, 61, 0, 3, 0, 0, 5, 0),
+        "joyai-vl-interaction": (0, 249, 0, 50, 0, 0, 0, 0),
+        "seed-realtime": (63, 218, 11, 53, 9, 10, 62, 16),
+        "gemini-3.8-live": (15, 250, 6, 107, 0, 33, 14, 1),
+        "qwen3.8-omni-flash-realtime": (14, 265, 11, 146, 0, 32, 14, 0),
+    }
+
+    # Verify 33 strictly contrastive pos/neg pairs
+    seed_map = {r["case_id"]: r for r in (json.loads(l) for l in gzip.decompress((results_dir / "streaming/seed-realtime.jsonl.gz").read_bytes()).decode("utf-8").splitlines() if l.strip())}
+    pairs = {}
+    for cid, r in seed_map.items():
+        m = re.match(r"(.+)_(pos|neg)$", cid)
+        if m:
+            pairs.setdefault(m.group(1), {})[m.group(2)] = r["group"]
+    contr = [k for k, v in sorted(pairs.items()) if v == {"pos": "intervention", "neg": "silence"}]
+    assert len(contr) == 33, f"Expected 33 contrastive pairs, got {len(contr)}"
+
+    for model, exp in expected_t4.items():
+        S = {r["case_id"]: r for r in (json.loads(l) for l in gzip.decompress((results_dir / "streaming" / f"{model}.jsonl.gz").read_bytes()).decode("utf-8").splitlines() if l.strip())}
+        qc, qt = {}, {}
+        for l in gzip.decompress((results_dir / "qa" / f"{model}.jsonl.gz").read_bytes()).decode("utf-8").splitlines():
+            if not l.strip():
+                continue
+            r = json.loads(l)
+            if r["lang"] == "zh":
+                if r["track"] == "content":
+                    qc[r["case_id"]] = (str(r["correct"]) == "True")
+                elif r["track"] == "timing":
+                    qt[r["case_id"]] = (str(r["correct"]) == "True")
+        iv = [c for c, r in S.items() if r["group"] == "intervention"]
+        qac = [c for c in iv if qc.get(c)]
+        qaj = [c for c in iv if qc.get(c) and qt.get(c)]
+        got = (
+            sum(bool(S[c]["full_correct"]) for c in qac),
+            len(qac),
+            sum(bool(S[c]["full_correct"]) for c in qaj),
+            len(qaj),
+            sum(bool(S[f"{k}_pos"]["full_correct"]) and bool(S[f"{k}_neg"]["full_correct"]) for k in contr),
+            sum((not S[f"{k}_pos"]["full_correct"]) and bool(S[f"{k}_neg"]["full_correct"]) for k in contr),
+            sum(bool(S[c]["full_correct"]) for c in iv if src[c] == "syn"),
+            sum(bool(S[c]["full_correct"]) for c in iv if src[c] == "real"),
+        )
+        assert got == exp, f"Table 4 diagnostic mismatch for {model}: got {got} != {exp}"
+
+
 def verify_task_regime_and_failure_counts(results_dir: Path):
     solved_by = {}
     inter_ids = set()
@@ -283,6 +348,7 @@ def main():
     n_manifest = verify_manifest(args.results_dir)
     n_clean = verify_hygiene(args.results_dir)
     verify_table4_and_table6(args.results_dir)
+    verify_table4_diagnostics(args.results_dir)
     verify_blind_qa_and_latency(args.results_dir)
     verify_table14_voice_sweep(args.results_dir)
     verify_judge_sensitivity(args.results_dir)
