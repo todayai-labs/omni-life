@@ -1,0 +1,3 @@
+split,model,tau,listen_logit_bias,judge_model,n_units,clean_timing_hits,clean_timing_pct,any_in_window_hits,any_in_window_pct,full_correct_hits,full_correct_pct,neg_restraint_hits,neg_restraint_pct,pair_both_timing_clean,pair_both_full_correct
+user_asked_31,MiniCPM-o 4.5,0.125923,-1.9375,deepseek-v4-flash,31,25,80.65,28,90.32,7,22.58,,,,
+contrastive_33_pairs,MiniCPM-o 4.5,0.125923,-1.9375,deepseek-v4-flash,33,6,18.18,12,36.36,5,15.15,22,66.67,4,3

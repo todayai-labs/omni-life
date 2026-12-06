@@ -380,6 +380,27 @@ def verify_table11_speak_gate(results_dir: Path):
     s_post = by_key[("Sage-Interaction", "post t>1s")]
     assert (float(s_post["vid_auroc_user_asked"]), float(s_post["chunk_auroc_single_proactive"]), float(s_post["pair_auroc_contrastive_33"]), float(s_post["tau80_user_asked_ft_pct"]), float(s_post["tau80_single_proact_ft_pct"])) == (0.940, 0.452, 0.522, 80.65, 14.84)
 
+    # Verify online closed-loop MiniCPM-o 4.5 (tau=0.125923) validation archive (31 User-Asked + 33 Contrastive pairs)
+    online_cases = [
+        json.loads(l)
+        for l in gzip.decompress((abl / "speak-gate-online-tau0126-cases.jsonl.gz").read_bytes()).decode("utf-8").splitlines()
+        if l.strip()
+    ]
+    assert len(online_cases) == 97
+    ua_online = [r for r in online_cases if r["split"] == "user_asked_31"]
+    co_online = {r["case_id"]: r for r in online_cases if r["split"] == "contrastive_66"}
+    assert len(ua_online) == 31 and len(co_online) == 66
+    bases = sorted(set(c[:-4] for c in co_online))
+    assert len(bases) == 33
+    assert sum(r["clean_in_window"] for r in ua_online) == 25
+    assert sum(r["full_correct"] for r in ua_online) == 7
+    assert sum(co_online[b + "_neg"]["clean_in_window"] for b in bases) == 22
+    assert sum(co_online[b + "_pos"]["clean_in_window"] and co_online[b + "_neg"]["clean_in_window"] for b in bases) == 4
+    assert sum(co_online[b + "_pos"]["full_correct"] and co_online[b + "_neg"]["full_correct"] for b in bases) == 3
+    online_sum = {r["split"]: r for r in csv.DictReader((abl / "speak-gate-online-tau0126-summary.csv").open(encoding="utf-8"))}
+    assert int(online_sum["user_asked_31"]["clean_timing_hits"]) == 25 and int(online_sum["user_asked_31"]["full_correct_hits"]) == 7
+    assert int(online_sum["contrastive_33_pairs"]["pair_both_timing_clean"]) == 4 and int(online_sum["contrastive_33_pairs"]["pair_both_full_correct"]) == 3
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

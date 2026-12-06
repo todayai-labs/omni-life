@@ -25,9 +25,10 @@ Omni-Life tests whether real-time omnimodal assistants can **provide useful help
 [Hugging Face dataset](https://huggingface.co/datasets/mengze-hong/omni-life) · [Raw output archive & summary](results/README.md) · [Technical Report PDF](https://todayai-labs.github.io/omni-life/paper/omni-life.pdf)
 
 - **Sources:** 400 videos (277 synthetic and 123 real-world; 370 with source audio tracks and 30 silent-video clips standardized with digital silence).
-- **Streaming:** 297 assistance episodes contain 500 required interventions (487 event nodes and 13 terminal count checks); 103 episodes require silence throughout.
-- **Bilingual QA:** 1,600 turn-based QA items across Chinese and English (400 Content and 400 Timing per language). Joint QA requires both answers for an episode to be correct.
-- **Released raw model outputs (`results/`):** 41 SHA-256-verified files covering all 4,400 streaming trajectories, 17,600 QA predictions, five-model voice-reminder sweep sessions, 1,600 Blind QA records, 1,119 voice-vs-text latency replies across 6 models, and 6,400 sealed multi-judge scoring slots. Raw human annotator records are excluded for participant privacy.
+- **Streaming:** 297 assistance episodes contain 500 required interventions (487 event nodes and 13 final-count checks); 103 episodes require silence throughout, including 33 strictly contrastive positive/negative pairs.
+- **Bilingual QA:** 800 unique turn-based QA items per language (400 Content and 400 Timing in Chinese and English; 1,600 bilingual evaluations total). Joint QA requires both answers for an episode to be correct.
+- **Key diagnostic findings:** Proactive initiation, rather than comprehension, is the primary bottleneck — Qwen3.8 Flash reaches 89.23% Content QA on intervention videos yet only 4.71% voice-streaming Full Correct (5.3% conditioned on Content QA✓), four conservative systems solve 0/33 contrastive pairs, and internal `<|speak|>` gate probing across all 400 videos separates spoken-query threshold miscalibration (0.94 AUROC; online closed-loop MiniCPM-o 4.5 at $\tau=0.126$ lifts User-Asked timing from 6.45% to 80.65% and Full Correct from 12.90% to 22.58%) from visual trigger blindness (0.45–0.50 chunk AUROC; only 3/33 contrastive pairs solved live) and prompt-induced $t=1\text{s}$ startup reflexes.
+- **Released raw model outputs (`results/`):** 47 SHA-256-verified files covering all 4,400 streaming trajectories, 17,600 QA predictions, five-model voice-reminder sweep sessions, 1,600 Blind QA records, 1,119 voice-vs-text latency replies across 6 models, 6,400 sealed multi-judge scoring slots, per-second `<|speak|>` gate traces across all 400 videos, and online closed-loop threshold validation (`results/ablations/speak-gate-*`). Raw human annotator records are excluded for participant privacy.
 
 | Model | Family | Interv. FC (297) | Silence (103) | Overall FC (400) | ZH Content | ZH Timing | ZH Joint | EN Content | EN Timing | EN Joint |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -43,7 +44,7 @@ Omni-Life tests whether real-time omnimodal assistants can **provide useful help
 | AURA | Open-weight | 0.00% | 20.39% | 5.25% | 83.75% | 28.50% | 25.75% | 73.75% | 31.50% | 26.50% |
 | JoyAI | Open-weight | 0.00% | 0.00% | 0.00% | 78.50% | 19.25% | 16.00% | 73.00% | 25.75% | 19.75% |
 
-Browse the full [raw output archive](results/README.md) and summary CSVs ([main summary](results/summary.csv), [voice reminder sweep](results/voice-reminder-sweep.csv), [Blind QA](results/ablations/blind-qa-summary.csv), [voice-vs-text latency](results/ablations/voice-text-latency.csv)). Streaming uses scene-level **Full Correct** across 400 scenes: a scene passes when every required response is correct and on time, with no extra responses.
+Browse the full [raw output archive](results/README.md) and summary CSVs ([main summary](results/summary.csv), [voice reminder sweep](results/voice-reminder-sweep.csv), [Blind QA](results/ablations/blind-qa-summary.csv), [voice-vs-text latency](results/ablations/voice-text-latency.csv), [speak-gate probe](results/ablations/speak-gate-probe-summary.csv)). Streaming uses scene-level **Full Correct** across 400 scenes: a scene passes when every required response is correct and on time, with no extra responses.
 
 ## Examples
 
