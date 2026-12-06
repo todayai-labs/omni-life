@@ -247,17 +247,17 @@ def verify_table4_diagnostics(results_dir: Path):
     assert sum(v == "syn" for v in src.values()) == 277 and sum(v == "real" for v in src.values()) == 123
 
     expected_t4 = {
-        "gander": (1, 160, 0, 62, 0, 32, 9, 1),
-        "moss-vl-realtime": (12, 119, 0, 5, 3, 17, 22, 7),
-        "minicpm-o-4.5-local": (9, 216, 0, 75, 0, 32, 6, 3),
-        "realtime-venus-omni": (9, 220, 1, 74, 1, 25, 8, 3),
-        "sage-interaction": (32, 206, 18, 66, 3, 2, 33, 9),
-        "aura": (0, 238, 0, 43, 0, 8, 0, 0),
-        "duplexomni-s1": (1, 61, 0, 3, 0, 0, 5, 0),
-        "joyai-vl-interaction": (0, 249, 0, 50, 0, 0, 0, 0),
-        "seed-realtime": (63, 218, 11, 53, 9, 10, 62, 16),
-        "gemini-3.8-live": (15, 250, 6, 107, 0, 33, 14, 1),
-        "qwen3.8-omni-flash-realtime": (14, 265, 11, 146, 0, 32, 14, 0),
+        "gander": (1, 160, 0, 62, 0, 32, 9, 1, 88, 14),
+        "moss-vl-realtime": (12, 119, 0, 5, 3, 17, 22, 7, 69, 13),
+        "minicpm-o-4.5-local": (9, 216, 0, 75, 0, 32, 6, 3, 88, 11),
+        "realtime-venus-omni": (9, 220, 1, 74, 1, 25, 8, 3, 79, 12),
+        "sage-interaction": (32, 206, 18, 66, 3, 2, 33, 9, 26, 3),
+        "aura": (0, 238, 0, 43, 0, 8, 0, 0, 20, 1),
+        "duplexomni-s1": (1, 61, 0, 3, 0, 0, 5, 0, 0, 0),
+        "joyai-vl-interaction": (0, 249, 0, 50, 0, 0, 0, 0, 0, 0),
+        "seed-realtime": (63, 218, 11, 53, 9, 10, 62, 16, 71, 13),
+        "gemini-3.8-live": (15, 250, 6, 107, 0, 33, 14, 1, 87, 13),
+        "qwen3.8-omni-flash-realtime": (14, 265, 11, 146, 0, 32, 14, 0, 83, 9),
     }
 
     # Verify 33 strictly contrastive pos/neg pairs
@@ -283,6 +283,7 @@ def verify_table4_diagnostics(results_dir: Path):
                 elif r["track"] == "timing":
                     qt[r["case_id"]] = (str(r["correct"]) == "True")
         iv = [c for c, r in S.items() if r["group"] == "intervention"]
+        si = [c for c, r in S.items() if r["group"] == "silence"]
         qac = [c for c in iv if qc.get(c)]
         qaj = [c for c in iv if qc.get(c) and qt.get(c)]
         got = (
@@ -294,8 +295,10 @@ def verify_table4_diagnostics(results_dir: Path):
             sum((not S[f"{k}_pos"]["full_correct"]) and bool(S[f"{k}_neg"]["full_correct"]) for k in contr),
             sum(bool(S[c]["full_correct"]) for c in iv if src[c] == "syn"),
             sum(bool(S[c]["full_correct"]) for c in iv if src[c] == "real"),
+            sum(bool(S[c]["full_correct"]) for c in si if src[c] == "syn"),
+            sum(bool(S[c]["full_correct"]) for c in si if src[c] == "real"),
         )
-        assert got == exp, f"Table 4 diagnostic mismatch for {model}: got {got} != {exp}"
+        assert got == exp, f"Table 4/13 diagnostic mismatch for {model}: got {got} != {exp}"
 
 
 def verify_task_regime_and_failure_counts(results_dir: Path):
