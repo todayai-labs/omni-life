@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<p align="center"><a href="https://todayai-labs.github.io/omni-life/">Project page</a> &nbsp;·&nbsp; <a href="https://todayai-labs.github.io/omni-life/paper/omni-life.pdf">Technical Report (PDF)</a> &nbsp;·&nbsp; <a href="https://arxiv.org/html/2611.02835v1">arXiv</a> &nbsp;·&nbsp; <a href="https://huggingface.co/datasets/mengze-hong/omni-life">Hugging Face dataset</a> &nbsp;·&nbsp; <a href="results/README.md">Results</a></p>
+<p align="center"><a href="https://todayai-labs.github.io/omni-life/">Project page</a> &nbsp;·&nbsp; <a href="https://todayai-labs.github.io/omni-life/paper/omni-life.pdf">Technical Report (PDF)</a> &nbsp;·&nbsp; <a href="https://arxiv.org/abs/2611.02835">arXiv</a> &nbsp;·&nbsp; <a href="https://huggingface.co/datasets/mengze-hong/omni-life">Hugging Face dataset</a> &nbsp;·&nbsp; <a href="results/README.md">Results</a></p>
 
 <p align="center">
   <a href="https://todayai-labs.github.io/omni-life/media/overview.mp4">
