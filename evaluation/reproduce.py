@@ -339,6 +339,45 @@ def verify_voice_tolerance(results_dir: Path):
         assert int(row["silence_pass"]) == si_pass
 
 
+def verify_table11_speak_gate(results_dir: Path):
+    abl = results_dir / "ablations"
+    for slug, exp_sil_t1 in (("speak-gate-minicpm-o-4.5.jsonl.gz", 0), ("speak-gate-sage-interaction.jsonl.gz", 59)):
+        recs = [
+            json.loads(l)
+            for l in gzip.decompress((abl / slug).read_bytes()).decode("utf-8").splitlines()
+            if l.strip()
+        ]
+        assert len(recs) == 400 and len({r["case_id"] for r in recs}) == 400, f"{slug}: expected 400 unique cases"
+        # Cross-check silence t=1s reflex count against frozen streaming silence group
+        seed_sil = {
+            r["case_id"]
+            for r in (
+                json.loads(l)
+                for l in gzip.decompress((results_dir / "streaming/seed-realtime.jsonl.gz").read_bytes()).decode("utf-8").splitlines()
+                if l.strip()
+            )
+            if r["group"] == "silence"
+        }
+        got_t1 = sum(
+            1 for r in recs
+            if r["case_id"] in seed_sil
+            and r["chunks"][0]["p_speak"] is not None
+            and r["chunks"][0]["p_speak"] >= 0.5
+        )
+        assert got_t1 == exp_sil_t1, f"{slug}: expected {exp_sil_t1} t=1s silence triggers, got {got_t1}"
+
+    rows = list(csv.DictReader((abl / "speak-gate-probe-summary.csv").open(encoding="utf-8")))
+    assert len(rows) == 4
+    by_key = {(r["model"], r["scope"]): r for r in rows}
+    m_all = by_key[("MiniCPM-o 4.5", "all chunks")]
+    assert (float(m_all["vid_auroc_user_asked"]), float(m_all["chunk_auroc_user_asked"]), float(m_all["chunk_auroc_single_proactive"]), float(m_all["pair_auroc_contrastive_33"])) == (0.939, 0.932, 0.495, 0.483)
+    assert (float(m_all["tau80_sil_pct"]), float(m_all["tau80_user_asked_ft_pct"]), float(m_all["tau80_single_proact_ft_pct"]), int(m_all["tau80_contr_33"])) == (83.5, 83.87, 19.23, 5)
+    s_all = by_key[("Sage-Interaction", "all chunks")]
+    assert (float(s_all["t1_reflex_proact_sil_pct"]), float(s_all["t1_reflex_req_sil_pct"]), float(s_all["vid_auroc_user_asked"]), float(s_all["chunk_auroc_single_proactive"])) == (65.56, 0.0, 0.592, 0.450)
+    s_post = by_key[("Sage-Interaction", "post t>1s")]
+    assert (float(s_post["vid_auroc_user_asked"]), float(s_post["chunk_auroc_single_proactive"]), float(s_post["pair_auroc_contrastive_33"]), float(s_post["tau80_user_asked_ft_pct"]), float(s_post["tau80_single_proact_ft_pct"])) == (0.940, 0.452, 0.522, 80.65, 14.84)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results-dir", type=Path, default=Path(__file__).resolve().parent.parent / "results")
@@ -354,13 +393,13 @@ def main():
     verify_judge_sensitivity(args.results_dir)
     verify_task_regime_and_failure_counts(args.results_dir)
     verify_voice_tolerance(args.results_dir)
+    verify_table11_speak_gate(args.results_dir)
 
     print(f"PASS: manifest verified ({n_manifest} files)")
     print(f"PASS: privacy & hygiene gate ({n_clean} files scanned, 0 leaks, 0 internal notes, 0 human records)")
-    print("PASS: Table 3 & Table 5 reproduced (11 models x 400 streaming + 17,600 QA)")
     print("PASS: Table 3, Table 4, Table 5, & Table 6 (11 models x 400 streaming + 17,600 QA + exclusive wins) reproduced")
     print("PASS: Table 7 (1,600 Blind QA) & Table 8 (1,119 latency replies) reproduced")
-    print("PASS: Table 9 (5-model voice-reminder sweep) & Table 10 (6-model voice tolerance) reproduced")
+    print("PASS: Table 9 (5-model voice-reminder sweep), Table 10 (6-model voice tolerance), & Table 11 (2-model speak-gate probe) reproduced")
 
 
 if __name__ == "__main__":
