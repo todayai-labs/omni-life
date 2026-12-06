@@ -178,11 +178,11 @@ def verify_table4_and_table6(results_dir: Path):
             by_lang[lang] = (j_pct, c_pct, t_pct)
 
         got = (full_all, interv_fc, sil_succ, *by_lang["zh"], *by_lang["en"])
-        assert got == exp_tuple, f"Table 4 mismatch for {model}: got {got} != expected {exp_tuple}"
+        assert got == exp_tuple, f"Table 3 mismatch for {model}: got {got} != expected {exp_tuple}"
 
     assert sc_totals == {"D01": 103, "D02": 69, "D03": 38, "D04": 41, "D05": 46}
     means = {k: round(sc_model_means[k] / 11, 2) for k in sc_totals}
-    assert means == {"D01": 7.59, "D02": 5.14, "D03": 6.94, "D04": 7.54, "D05": 4.94}, f"Table 6 mean mismatch: {means}"
+    assert means == {"D01": 7.59, "D02": 5.14, "D03": 6.94, "D04": 7.54, "D05": 4.94}, f"Table 5 mean mismatch: {means}"
 
 
 def verify_blind_qa_and_latency(results_dir: Path):
@@ -192,7 +192,7 @@ def verify_blind_qa_and_latency(results_dir: Path):
         c_map = {r["case_id"]: r["correct"] for r in blind_recs if r["lang"] == lang and r["track"] == "content"}
         t_map = {r["case_id"]: r["correct"] for r in blind_recs if r["lang"] == lang and r["track"] == "timing"}
         j_pct = round(100 * sum(c_map[c] and t_map[c] for c in c_map) / 400, 2)
-        assert j_pct == exp_j, f"Table 12 mismatch ({lang}): {j_pct} != {exp_j}"
+        assert j_pct == exp_j, f"Table 11 mismatch ({lang}): {j_pct} != {exp_j}"
 
     lat = json.loads(gzip.decompress((results_dir / "ablations/voice-text-latency-1119.json.gz").read_bytes()))
     rows = lat["rows"]
@@ -202,7 +202,7 @@ def verify_blind_qa_and_latency(results_dir: Path):
     aud_only = sum(not bool(r["text_eligible_facts"]) and bool(r["audio_eligible_facts"]) for r in rows)
     neither = sum(not bool(r["text_eligible_facts"]) and not bool(r["audio_eligible_facts"]) for r in rows)
     assert (both, txt_only, aud_only, neither) == (477, 28, 17, 597), (
-        f"Table 13 mismatch: {(both, txt_only, aud_only, neither)}"
+        f"Table 12 mismatch: {(both, txt_only, aud_only, neither)}"
     )
 
 
@@ -222,7 +222,7 @@ def verify_table14_voice_sweep(results_dir: Path):
                 round(100 * sum(1 for r in sil_r if r["full_correct"]) / 103, 2),
             )
             exp = EXPECTED_TABLE14[(m_slug, arm)]
-            assert got == exp, f"Table 15 mismatch ({m_slug}, {arm}): {got} != {exp}"
+            assert got == exp, f"Table 13 mismatch ({m_slug}, {arm}): {got} != {exp}"
     assert total_sessions == 14000
 
 
@@ -265,10 +265,10 @@ def main():
 
     print(f"PASS: manifest verified ({n_manifest} files)")
     print(f"PASS: privacy & hygiene gate ({n_clean} files scanned, 0 leaks, 0 internal notes, 0 human records)")
-    print("PASS: Table 4 & Table 6 reproduced (11 models x 400 streaming + 17,600 QA)")
-    print("PASS: Table 4, Table 6, & Table 11 (11 models x 400 streaming + 17,600 QA + exclusive wins) reproduced")
-    print("PASS: Table 12 (1,600 Blind QA) & Table 13 (1,119 latency replies) reproduced")
-    print("PASS: Table 15 (14,000 voice-reminder sweep sessions) & Appendix A.4 (6,400 judge slots) reproduced")
+    print("PASS: Table 3 & Table 5 reproduced (11 models x 400 streaming + 17,600 QA)")
+    print("PASS: Table 3, Table 5, & Table 10 (11 models x 400 streaming + 17,600 QA + exclusive wins) reproduced")
+    print("PASS: Table 11 (1,600 Blind QA) & Table 12 (1,119 latency replies) reproduced")
+    print("PASS: Table 13 (14,000 voice-reminder sweep sessions) & Appendix A.4 (6,400 judge slots) reproduced")
 
 
 if __name__ == "__main__":
