@@ -1,0 +1,7 @@
+model,events_total,hit_0s,hit_1s,hit_2s,hit_5s,hit_10s
+seed-realtime,487,128,151,167,186,197
+sage-interaction,487,192,260,272,296,323
+moss-vl-realtime,487,82,90,110,125,137
+qwen3.8-omni-flash-realtime,487,54,65,67,75,84
+realtime-venus-omni,487,55,68,72,82,87
+minicpm-o-4.5-local,487,36,53,65,74,88

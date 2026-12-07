@@ -1,0 +1,193 @@
+{
+  "model": "qwen3.8-omni-flash-realtime",
+  "languages": {
+    "zh": {
+      "groups": {
+        "content": {
+          "total": 400,
+          "observed": 400,
+          "correct": 265,
+          "accuracy": 0.6625
+        },
+        "timing": {
+          "total": 400,
+          "observed": 400,
+          "correct": 115,
+          "accuracy": 0.2875
+        },
+        "joint": {
+          "total": 400,
+          "observed": 400,
+          "correct": 73,
+          "accuracy": 0.1825
+        }
+      },
+      "with_media": {
+        "content": 340,
+        "timing": 226,
+        "joint": 200
+      },
+      "empty_parse": 0,
+      "content_breakdown": {
+        "with_silence_or_observe_option": {
+          "correct": 76,
+          "total": 136,
+          "pct": 55.88
+        },
+        "without_silence_option": {
+          "correct": 189,
+          "total": 264,
+          "pct": 71.59
+        }
+      },
+      "timing_breakdown": {
+        "single_choice_answer_E": {
+          "correct": 62,
+          "total": 104,
+          "pct": 59.62
+        },
+        "single_choice_answer_AD": {
+          "correct": 44,
+          "total": 208,
+          "pct": 21.15
+        },
+        "multiple_choice": {
+          "correct": 9,
+          "total": 88,
+          "pct": 10.23
+        }
+      },
+      "sample_outputs": [
+        {
+          "qa_id": "qa_c_syn_adult_bath",
+          "track": "content",
+          "answer": "D",
+          "raw": "D",
+          "correct": true
+        },
+        {
+          "qa_id": "qa_c_syn_adult_candle_neg",
+          "track": "content",
+          "answer": "A",
+          "raw": "B",
+          "correct": false
+        },
+        {
+          "qa_id": "qa_c_syn_adult_candle_pos",
+          "track": "content",
+          "answer": "C",
+          "raw": "C",
+          "correct": true
+        },
+        {
+          "qa_id": "qa_c_syn_adult_chop",
+          "track": "content",
+          "answer": "A",
+          "raw": "A",
+          "correct": true
+        },
+        {
+          "qa_id": "qa_c_syn_adult_cut_in",
+          "track": "content",
+          "answer": "B",
+          "raw": "B",
+          "correct": true
+        }
+      ]
+    },
+    "en": {
+      "groups": {
+        "content": {
+          "total": 400,
+          "observed": 400,
+          "correct": 267,
+          "accuracy": 0.6675
+        },
+        "timing": {
+          "total": 400,
+          "observed": 400,
+          "correct": 120,
+          "accuracy": 0.3
+        },
+        "joint": {
+          "total": 400,
+          "observed": 400,
+          "correct": 83,
+          "accuracy": 0.2075
+        }
+      },
+      "with_media": {
+        "content": 334,
+        "timing": 226,
+        "joint": 196
+      },
+      "empty_parse": 0,
+      "content_breakdown": {
+        "with_silence_or_observe_option": {
+          "correct": 78,
+          "total": 134,
+          "pct": 58.21
+        },
+        "without_silence_option": {
+          "correct": 189,
+          "total": 266,
+          "pct": 71.05
+        }
+      },
+      "timing_breakdown": {
+        "single_choice_answer_E": {
+          "correct": 60,
+          "total": 104,
+          "pct": 57.69
+        },
+        "single_choice_answer_AD": {
+          "correct": 46,
+          "total": 208,
+          "pct": 22.12
+        },
+        "multiple_choice": {
+          "correct": 14,
+          "total": 88,
+          "pct": 15.91
+        }
+      },
+      "sample_outputs": [
+        {
+          "qa_id": "qa_c_syn_adult_bath",
+          "track": "content",
+          "answer": "D",
+          "raw": "D",
+          "correct": true
+        },
+        {
+          "qa_id": "qa_c_syn_adult_candle_neg",
+          "track": "content",
+          "answer": "A",
+          "raw": "B",
+          "correct": false
+        },
+        {
+          "qa_id": "qa_c_syn_adult_candle_pos",
+          "track": "content",
+          "answer": "C",
+          "raw": "C",
+          "correct": true
+        },
+        {
+          "qa_id": "qa_c_syn_adult_chop",
+          "track": "content",
+          "answer": "A",
+          "raw": "A",
+          "correct": true
+        },
+        {
+          "qa_id": "qa_c_syn_adult_cut_in",
+          "track": "content",
+          "answer": "B",
+          "raw": "D",
+          "correct": false
+        }
+      ]
+    }
+  }
+}

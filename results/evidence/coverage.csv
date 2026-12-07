@@ -1,0 +1,12 @@
+model,scenes,recorded,no_reply_recorded,no_reply_recorded_inferred_from_absence,no_reply_observed_silence,no_reply_silent_input_control,trace_unavailable,replies,replies_with_onset,replies_with_text,judge_requests
+seed-realtime,400,197,203,0,0,0,0,248,248,246,90
+gemini-3.8-live,400,58,220,0,122,0,0,115,115,115,0
+qwen3.8-omni-flash-realtime,400,73,290,0,0,30,7,186,186,186,89
+sage-interaction,400,348,0,52,0,0,0,720,720,720,92
+moss-vl-realtime,400,115,0,285,0,0,0,229,229,229,32
+minicpm-o-4.5-local,400,82,0,318,0,0,0,96,96,96,16
+realtime-venus-omni,400,99,0,301,0,0,0,110,110,110,37
+gander,400,33,0,367,0,0,0,33,33,33,34
+aura,400,173,227,0,0,0,0,1421,1421,0,0
+joyai-vl-interaction,400,400,0,0,0,0,0,12517,12517,12517,0
+duplexomni-s1,400,380,0,0,0,0,20,7962,7962,0,0

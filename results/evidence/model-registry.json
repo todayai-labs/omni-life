@@ -1,0 +1,145 @@
+{
+  "schema_version": "omni-life-model-registry-v1",
+  "models": [
+    {
+      "canonical_id": "seed-realtime",
+      "display_name": "SeedRealtime",
+      "aliases": [
+        "SeedRealtime",
+        "seed-realtime"
+      ],
+      "deployment": "api",
+      "qa_output_source": "voice_session_native_text",
+      "streaming_judge_text_source": "provider_native_text_or_local_asr_fallback",
+      "voice_ablation_cohort": true
+    },
+    {
+      "canonical_id": "gemini-3.8-live",
+      "display_name": "Gemini Live",
+      "aliases": [
+        "Gemini Live",
+        "Gemini 3.8 Live",
+        "gemini-3.8-live"
+      ],
+      "deployment": "api",
+      "qa_output_source": "voice_session_native_text",
+      "streaming_judge_text_source": "provider_native_text",
+      "voice_ablation_cohort": true
+    },
+    {
+      "canonical_id": "gander",
+      "display_name": "Gander",
+      "aliases": [
+        "Gander",
+        "gander"
+      ],
+      "deployment": "local_open_source",
+      "qa_output_source": "independent_text",
+      "streaming_judge_text_source": "local_whisper_asr",
+      "voice_ablation_cohort": false
+    },
+    {
+      "canonical_id": "moss-vl-realtime",
+      "display_name": "MOSS-VL",
+      "aliases": [
+        "MOSS-VL",
+        "moss-vl-realtime",
+        "moss-vl"
+      ],
+      "deployment": "local_open_source_with_tts",
+      "qa_output_source": "independent_text",
+      "streaming_judge_text_source": "local_whisper_asr",
+      "voice_ablation_cohort": false
+    },
+    {
+      "canonical_id": "minicpm-o-4.5-local",
+      "display_name": "MiniCPM-o 4.5",
+      "aliases": [
+        "MiniCPM-o 4.5",
+        "minicpm-o-4.5-local",
+        "minicpm"
+      ],
+      "deployment": "local_open_source",
+      "qa_output_source": "independent_text",
+      "streaming_judge_text_source": "local_whisper_asr_and_native_text",
+      "voice_ablation_cohort": true
+    },
+    {
+      "canonical_id": "qwen3.8-omni-flash-realtime",
+      "display_name": "Qwen3.8 Flash",
+      "aliases": [
+        "Qwen3.8 Flash",
+        "Qwen3.8 Flash Realtime",
+        "qwen3.8-omni-flash-realtime"
+      ],
+      "deployment": "api",
+      "qa_output_source": "independent_text",
+      "streaming_judge_text_source": "provider_native_text",
+      "voice_ablation_cohort": true
+    },
+    {
+      "canonical_id": "realtime-venus-omni",
+      "display_name": "Venus-Omni",
+      "aliases": [
+        "Venus-Omni",
+        "realtime-venus-omni",
+        "venus"
+      ],
+      "deployment": "local_open_source",
+      "qa_output_source": "independent_text",
+      "streaming_judge_text_source": "local_whisper_asr",
+      "voice_ablation_cohort": true
+    },
+    {
+      "canonical_id": "sage-interaction",
+      "display_name": "Sage-Interaction",
+      "aliases": [
+        "Sage-Interaction",
+        "sage-interaction",
+        "sage"
+      ],
+      "deployment": "local_open_source",
+      "qa_output_source": "independent_text",
+      "streaming_judge_text_source": "local_whisper_asr",
+      "voice_ablation_cohort": false
+    },
+    {
+      "canonical_id": "aura",
+      "display_name": "AURA",
+      "aliases": [
+        "AURA",
+        "aura"
+      ],
+      "deployment": "local_open_source",
+      "qa_output_source": "independent_text",
+      "streaming_judge_text_source": "provider_native_text_and_manual_adjudication",
+      "voice_ablation_cohort": false
+    },
+    {
+      "canonical_id": "duplexomni-s1",
+      "display_name": "DuplexOmni S1",
+      "aliases": [
+        "DuplexOmni S1",
+        "duplexomni",
+        "duplexomni-s1"
+      ],
+      "deployment": "local_open_source",
+      "qa_output_source": "independent_text",
+      "streaming_judge_text_source": "local_whisper_asr_with_2s_queue_timeout_rule",
+      "voice_ablation_cohort": false
+    },
+    {
+      "canonical_id": "joyai-vl-interaction",
+      "display_name": "JoyAI",
+      "aliases": [
+        "JoyAI",
+        "joyai-vl-interaction",
+        "joyai"
+      ],
+      "deployment": "local_open_source",
+      "qa_output_source": "independent_text",
+      "streaming_judge_text_source": "local_whisper_asr_and_timing_windows",
+      "voice_ablation_cohort": false
+    }
+  ]
+}
