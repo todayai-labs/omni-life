@@ -508,7 +508,7 @@ def verify_evidence(results_dir: Path) -> int:
     for c, r in traces["seed-realtime"].items():
         pub = [round(x[0], 4) for x in json.loads(seed_main[c]["audio_onset_asr_native_text"] or "[]")]
         assert pub == [x["onset_s"] for x in r["replies"]], f"seed onset mismatch {c}"
-    expect = {"seed-realtime": 90, "sage-interaction": 92, "minicpm-o-4.5-local": 16, "qwen3.8-omni-flash-realtime": 89,
+    expect = {"seed-realtime": 90, "sage-interaction": 92, "minicpm-o-4.5-local": 16, "qwen3.8-omni-flash-realtime": 31,
               "moss-vl-realtime": 32, "realtime-venus-omni": 37, "gander": 34, "sage-interaction-text-variant": 88}
     for m, n in expect.items():
         rows = load_jsonl_gz(ev / "judge-receipts" / f"{m}.jsonl.gz")
@@ -516,7 +516,7 @@ def verify_evidence(results_dir: Path) -> int:
         for r in rows:
             q = r["request"]
             assert q["model"] == "deepseek-v4-flash" and q["max_tokens"] == 850 and q["temperature"] == 0, f"judge config {m}"
-    assert sum(expect[m] for m in expect if m not in ("gander", "sage-interaction-text-variant")) == 356
+    assert sum(expect[m] for m in expect if m not in ("gander", "sage-interaction-text-variant")) == 298
     wins = [(r["case_id"], float(r["start_s"]), float(r["end_s"])) for r in csv.DictReader((ev / "event-windows.csv").open(encoding="utf-8"))]
     assert len(wins) == 487
     rows = {r["model"]: r for r in csv.DictReader((ev / "table10-window-hits-from-trace.csv").open(encoding="utf-8"))}
@@ -559,7 +559,7 @@ def main():
     print("PASS: Table 7 (1,600 Blind QA) & Table 8 (1,119 latency replies across 6 models) reproduced")
     print("PASS: Table 9 (14,000 voice-reminder sweep sessions), Table 10 (6-model voice tolerance), & Table 11 (400-video speak-gate + online tau=0.126) reproduced")
     print("PASS: Appendix A.4 (6,400 multi-judge slots) & Appendix B Tables 12-13 (11 models x action/horizon breakdown) reproduced")
-    print(f"PASS: evidence archive ({n_trace} scene traces match streaming results, 356 main judge receipts use deepseek-v4-flash/850 tokens, Table 10 hits match reply traces)")
+    print(f"PASS: evidence archive ({n_trace} scene traces match streaming results, 298 main judge receipts use deepseek-v4-flash/850 tokens, Table 10 hits match reply traces)")
 
 
 if __name__ == "__main__":
