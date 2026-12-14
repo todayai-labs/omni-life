@@ -124,14 +124,14 @@
       "empty_parse": 0,
       "content_breakdown": {
         "with_silence_or_observe_option": {
-          "correct": 78,
-          "total": 134,
-          "pct": 58.21
+          "correct": 80,
+          "total": 136,
+          "pct": 58.82
         },
         "without_silence_option": {
-          "correct": 189,
-          "total": 266,
-          "pct": 71.05
+          "correct": 187,
+          "total": 264,
+          "pct": 70.83
         }
       },
       "timing_breakdown": {
