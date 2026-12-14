@@ -85,18 +85,18 @@ EXPECTED_TABLE9 = {
 }
 
 EXPECTED_APPENDIX_B = {
-    # model: (action_counts(inform, warn, feedback, answer, count, summarize), horizon_counts(1_ev, 2_ev, 3+_ev, count))
-    "gander": ((7, 0, 0, 3, 0, 0), (10, 0, 0, 0)),
-    "moss-vl-realtime": ((15, 10, 0, 4, 0, 0), (28, 1, 0, 0)),
-    "minicpm-o-4.5-local": ((4, 1, 0, 4, 0, 0), (9, 0, 0, 0)),
-    "realtime-venus-omni": ((8, 3, 0, 0, 0, 0), (11, 0, 0, 0)),
-    "sage-interaction": ((19, 16, 4, 3, 0, 0), (41, 1, 0, 0)),
-    "aura": ((0, 0, 0, 0, 0, 0), (0, 0, 0, 0)),
-    "duplexomni-s1": ((3, 2, 0, 0, 0, 0), (5, 0, 0, 0)),
-    "joyai-vl-interaction": ((0, 0, 0, 0, 0, 0), (0, 0, 0, 0)),
-    "seed-realtime": ((31, 29, 7, 11, 0, 0), (77, 1, 0, 0)),
-    "gemini-3.8-live": ((8, 1, 0, 6, 0, 0), (15, 0, 0, 0)),
-    "qwen3.8-omni-flash-realtime": ((8, 1, 0, 5, 0, 0), (14, 0, 0, 0)),
+    # model: (action_counts(inform, warn, feedback, answer, count), horizon_counts(1_ev, 2_ev, 3+_ev, count))
+    "gander": ((7, 0, 0, 3, 0), (10, 0, 0, 0)),
+    "moss-vl-realtime": ((15, 10, 0, 4, 0), (28, 1, 0, 0)),
+    "minicpm-o-4.5-local": ((4, 1, 0, 4, 0), (9, 0, 0, 0)),
+    "realtime-venus-omni": ((8, 3, 0, 0, 0), (11, 0, 0, 0)),
+    "sage-interaction": ((19, 16, 4, 3, 0), (41, 1, 0, 0)),
+    "aura": ((0, 0, 0, 0, 0), (0, 0, 0, 0)),
+    "duplexomni-s1": ((3, 2, 0, 0, 0), (5, 0, 0, 0)),
+    "joyai-vl-interaction": ((0, 0, 0, 0, 0), (0, 0, 0, 0)),
+    "seed-realtime": ((31, 29, 7, 11, 0), (77, 1, 0, 0)),
+    "gemini-3.8-live": ((8, 1, 0, 6, 0), (15, 0, 0, 0)),
+    "qwen3.8-omni-flash-realtime": ((8, 1, 0, 5, 0), (14, 0, 0, 0)),
 }
 
 
@@ -370,7 +370,7 @@ def verify_table4_and_appendix_b(results_dir: Path):
                 if cnt[n["behavior"]] == best_c:
                     action_of[cid] = n["behavior"]
                     break
-    assert Counter(action_of.values()) == {"inform": 146, "warn": 91, "feedback": 23, "answer": 23, "count": 13, "summarize": 1}
+    assert Counter(action_of.values()) == {"inform": 147, "warn": 91, "feedback": 23, "answer": 23, "count": 13}
     assert Counter(horizon_of.values()) == {"1_ev": 213, "2_ev": 33, "3+_ev": 38, "count": 13}
 
     for model, exp in expected_t4.items():
@@ -403,7 +403,7 @@ def verify_table4_and_appendix_b(results_dir: Path):
         a = Counter(action_of[c] for c in by_case if S[c]["full_correct"])
         h = Counter(horizon_of[c] for c in by_case if S[c]["full_correct"])
         exp_act, exp_hor = EXPECTED_APPENDIX_B[model]
-        assert (a["inform"], a["warn"], a["feedback"], a["answer"], a["count"], a["summarize"]) == exp_act, f"Appendix B Table 12 mismatch ({model})"
+        assert (a["inform"], a["warn"], a["feedback"], a["answer"], a["count"]) == exp_act, f"Appendix B Table 12 mismatch ({model})"
         assert (h["1_ev"], h["2_ev"], h["3+_ev"], h["count"]) == exp_hor, f"Appendix B Table 13 mismatch ({model})"
 
 
