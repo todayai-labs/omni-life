@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://mengzehong.com/omni-life/media/overview.mp4">
-    <img src="assets/readme/overview-video-cover.svg" width="80%" alt="Play the 73-second Omni-Life overview video" />
+    <img src="assets/readme/overview-video-cover.svg" width="80%" alt="Play the 67-second Omni-Life overview video" />
   </a>
 </p>
 <p align="center"><a href="https://mengzehong.com/omni-life/media/overview.mp4">Watch the overview video</a></p>
